@@ -12,6 +12,7 @@
 - Classify at least four stages: trigger/queue, setup, active execution (test or agent), and review/output. Capture UTC timestamps and calculate durations using end-minus-start; do not infer missing start/end or conflate parallel job times with elapsed wall-clock.
 - Synthetic sample (not a real run): trigger `12:00:00Z`, job start `12:00:30Z`, setup done `12:01:10Z`, execution done `12:03:10Z`, output review done `12:08:10Z`. Thus queue=30s, setup=40s, execution=120s, review wait=300s, total=490s. Ask learner which stage is the limiting factor and which is not visible from logs alone.
 - For a failing run: name the first failing step and error category (permission, test, agent/tool, API rate limit, policy, missing resource), distinguish upstream cause from downstream failure, record manual retries.
+- If the selected run is a GitHub Agentic Workflow, inspect its source and compiled lock alongside the run. Identify the trigger, inference and safe-output stages where visible, then check the report against its inputs; mark missing timings or output `not captured`. Compare these observations with a conventional Actions test run if one is available. The [first agentic automation exercise](../first-agentic-automation/exercise.md) can provide a sandbox run, but is not a prerequisite.
 
 ## 3. Define measurements and limits
 

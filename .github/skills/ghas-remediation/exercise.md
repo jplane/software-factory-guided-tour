@@ -23,4 +23,9 @@
 - Record baseline alert ID and scan state, relevant unit tests and diff; rerun scanning (or wait for PR/branch scan) and confirm the original alert is resolved in the applicable ref while no new alerts appeared. A passing build alone does not prove remediation; a dismissed alert alone does not prove a fix.
 - Obtain human/security owner review, classify remaining risk, document if false positive or blocked with rationale and evidence. No auto-merge, no actual dismissal without separately approved policy action.
 
+## Optional: agentic reporting boundary
+
+- Discuss how a GitHub Agentic Workflow could summarize **synthetic, non-sensitive** triage notes for human review, alongside CodeQL, Dependabot, or secret scanning. Specify its input, manual trigger, permissions and report-only output; do not expose real alert details or grant security-event access for this exercise.
+- If an existing sandbox workflow is approved and limited to those inputs, run it manually only with learner approval, then compare its report to the synthetic notes. Otherwise this is a design-only discussion. It cannot confirm remediation, dismiss alerts, replace a re-scan, or approve a PR. See the [first agentic automation exercise](../first-agentic-automation/exercise.md) for workflow setup.
+
 **Verified done:** an actual alert (or zero-alert initial scan, labeled accordingly), documented triage, tested remedial PR where applicable, completed re-scan and human review decision. **Fallback:** `walkthrough-only` paper case with no assertion of executed scanning/Autofix.
