@@ -40,7 +40,8 @@ for f in ROOT.rglob('*.md'):
     check('[TODO' not in text and '[PLACEHOLDER' not in text, f'placeholder {f.relative_to(ROOT)}')
 check(not list(ROOT.glob('.github/workflows/*.lock.yml')), 'packaged agentic lock workflow')
 check(not list(ROOT.rglob('*.env')), 'packaged .env file')
-check(not (ROOT/'.git').exists(), 'packaged .git metadata')
+package_mode = '--package' in sys.argv[1:]
+check(not package_mode or not (ROOT/'.git').exists(), 'packaged .git metadata')
 if errors:
     for error in errors: print('FAIL',error)
     sys.exit(1)

@@ -11,7 +11,7 @@ python3 scripts/validate_package.py
 python3 -m unittest discover -s examples/sample-app/tests -v
 ```
 
-The first command checks 5 exact skill names/frontmatters, exercise files, metadata, routing from the custom agent, expected references/templates, local Markdown links, no packaged compiled agentic workflow or `.env` file, and the sample's presence. The second runs Python stdlib app unit tests. The workflow `.github/workflows/catalog-ci.yml` runs the same checks upon publication; **it has not been run on GitHub** at review time.
+The first command checks 5 exact skill names/frontmatters, exercise files, metadata, routing from the custom agent, expected references/templates, local Markdown links, no packaged compiled agentic workflow or `.env` file, and the sample's presence. Use `python3 scripts/validate_package.py --package` for an extracted package, where `.git` metadata must be absent. The second runs Python stdlib app unit tests. The workflow `.github/workflows/catalog-ci.yml` runs the same source-checking command upon publication; **it has not been run on GitHub** at review time.
 
 ## Manual content review targets
 
