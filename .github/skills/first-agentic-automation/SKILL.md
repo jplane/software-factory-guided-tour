@@ -5,7 +5,7 @@ description: guide an fde from no agentic automation to a verified, bounded gith
 
 # Zero to first agentic automation
 
-**Outcome:** A conventional passing PR test gate, then one AI-driven GitHub Actions run that reads repository state and produces a bounded report or sandbox issue. This is the recommended entry lab, not a prerequisite for other labs.
+**Outcome:** A conventional passing PR test gate, then (when access and approval permit) one AI-driven GitHub Actions run that reads repository state and produces a bounded report or sandbox issue. This is the recommended entry lab, not a prerequisite for other labs. The repository-bundled `agentic-workflows` skill provides authoring guidance without requiring the CLI.
 
 1. Read [exercise.md](exercise.md) and consult `references/github-capabilities.md` only where versions/permissions are unclear. Ask learner for sandbox path, ownership, account/policy, Actions access, available Copilot/gh-aw and a 90–120 minute window. Do not require cloud access if manual fallback is chosen.
 2. Ask learner to predict how an AI-driven scheduled run differs from deterministic CI. Guide exactly one phase at a time: sandbox + tests → AGENTS.md → CI failure demonstration → gh-aw wizard → run → inspect → diary. Confirm approval before writing or triggering each external action.
