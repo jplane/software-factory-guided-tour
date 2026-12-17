@@ -11,15 +11,15 @@ python3 scripts/validate_package.py
 python3 -m unittest discover -s examples/sample-app/tests -v
 ```
 
-The first command checks 6 exact skill names/frontmatters, exercise files, metadata, routing from the custom agent, expected references/templates, local Markdown links, no packaged compiled agentic workflow or `.env` file, and the sample's presence. Use `python3 scripts/validate_package.py --package` for an extracted package, where `.git` metadata must be absent. The second runs Python stdlib app unit tests. The workflow `.github/workflows/catalog-ci.yml` runs the same source-checking command upon publication; **it has not been run on GitHub** at review time.
+The first command checks 7 exact skill names/frontmatters, exercise files, metadata, routing from the custom agent, expected references/templates, local Markdown links, no packaged compiled agentic workflow or `.env` file, and the sample's presence. Use `python3 scripts/validate_package.py --package` for an extracted package, where `.git` metadata must be absent. The second runs Python stdlib app unit tests. The workflow `.github/workflows/catalog-ci.yml` runs the same source-checking command upon publication; **it has not been run on GitHub** at review time.
 
 ## Manual content review targets
 
 | Target | Expected evidence | Verification scope |
 | --- | --- | --- |
-| Repository agent | `.github/agents/learning-companion.agent.md` routes all 6 skills and an unlisted-topic fallback | Structural only; interactive agent routing requires Copilot CLI/app |
-| Six skills | YAML `name`, lowercase `description`; each `SKILL.md` links concrete `exercise.md` | Local frontmatter/link checks; actual auto-selection requires Copilot CLI/app |
-| Onboarding | First lab: sandbox, tests, `AGENTS.md`, CI, gh-aw wizard, inspect execution, change one instruction | Written command paths reviewed against official gh-aw quickstart; **no live gh-aw execution** |
+| Repository agent | `.github/agents/learning-companion.agent.md` routes all 7 skills and an unlisted-topic fallback | Structural only; interactive agent routing requires a supported Copilot client |
+| Seven skills | YAML `name`, lowercase `description`; each `SKILL.md` links concrete `exercise.md` | Local frontmatter/link checks; actual auto-selection requires a supported Copilot client |
+| Onboarding | First lab: sandbox, tests, `AGENTS.md`, CI, optional gh-aw CLI setup, wizard, inspect execution, change one instruction | Written command paths reviewed against official gh-aw quickstart; **no local CLI install or live gh-aw execution** |
 | Review/permissions | No live write workflow, merge, deployment, default automation tokens or credential samples in package | Static review; GitHub rules/entitlements not inspected |
 | Licensing/availability | GHAS/Autofix, modernization and OTLP include access checks and walkthrough fallbacks | Product docs consulted; no live entitlement checks |
 | Learning record | Local/private progress and sanitized shareable findings templates | Files included; no automatic remote upload or user telemetry |

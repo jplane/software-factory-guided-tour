@@ -1,6 +1,6 @@
 # Exercise — zero to first agentic automation
 
-**Estimated:** 90–120 min. **Prerequisites:** Git, disposable GitHub sandbox under learner control, `gh`, GitHub Actions, suitable Copilot inference account/policy, `gh-aw` CLI extension; Copilot CLI/app optional as coach. Never use a customer or production repo.
+**Estimated:** 90–120 min. **Prerequisites:** Git, disposable GitHub sandbox under learner control, `gh`, GitHub Actions, and suitable Copilot inference account/policy. The repo-bundled `agentic-workflows` skill is available after clone; the `gh-aw` CLI extension is needed only for CLI steps such as compiling or running a workflow. Copilot CLI/app is optional as coach. Never use a customer or production repo.
 
 ## 0. Discover and decide
 
@@ -13,11 +13,11 @@
 - Run the test suite locally; commit. Add `AGENTS.md` that states scope, build/test command, verification, no secrets, no merges/deployments and developer review requirements. Explain what is instruction versus executable policy.
 - Add `.github/workflows/ci.yml` on PR and manual dispatch with `permissions: contents: read`, `actions/checkout` and Python setup, running `python3 -m unittest discover -s tests -v`; use a supported runner. Confirm the YAML/paths before committing. Use a PR (not a main-branch edit) to demonstrate a deliberately failing new test: expect spaces in labels to become hyphens, which the starter does not yet do. Observe red CI; implement the behavior, rerun and observe green. Restore a clean state. No automatic branch-rule edits; discuss what it takes to require checks.
 
-## 2. Install and select the first agent
+## 2. Select the first agent
 
-- Check `gh --version`, `gh extension list` and the current [gh-aw quickstart](https://github.github.com/gh-aw/setup/quick-start/). With approval, if missing, run `gh extension install github/gh-aw`, then `gh aw --help`.
+- The repo-bundled `agentic-workflows` skill can help design the workflow without a CLI install. Before a CLI step, check `gh --version`, `gh extension list` and the current [gh-aw quickstart](https://github.github.com/gh-aw/setup/quick-start/). If the extension is missing, explain the [official setup guide](https://github.com/github/gh-aw/blob/main/install.md) and ask before installing it in the chosen environment. For a cloud-agent run, install it in that runtime instead of requiring it on every learner machine.
 - In the **sandbox repo only**, use the current official interactive starter: `gh aw add-wizard githubnext/agentics/repo-status`. Choose an available inference provider/auth route and a **manual first trigger**, not unreviewed broad schedules. If it proposes issue creation, verify it uses a dedicated safe-output path and explicitly approve the issue side effect. Compare generated markdown and `.lock.yml` before commit.
-- The wizard may offer the optional **agentic-workflows** skill for authoring and debugging. Review the [skills support reference](https://github.github.com/gh-aw/reference/custom-agent-for-aw/), the skill, its referenced instructions and any proposed file changes; install only with learner approval. See [optional skills](../../../references/github-capabilities.md#optional-skills) for setup and alternatives. The skill is separate from the `gh-aw` extension and is not required for this exercise.
+- The wizard may offer an upstream **agentic-workflows** skill. This catalog already includes repo-local authoring guidance; the upstream skill is optional and separate from the `gh-aw` extension. Review its [skills support reference](https://github.github.com/gh-aw/reference/custom-agent-for-aw/), referenced instructions, and proposed file changes before choosing to add it. See [optional setup guidance](../../../references/github-capabilities.md#optional-skills).
 - Check minimum scoped permissions, which files and issue/PR metadata can be read, safe output/action writes, escalation requirements, cost/rate caps and who sees the generated report. Do not paste or log tokens. Ask: "What will happen if the agent produces an incorrect assertion?"
 - If editing workflow frontmatter, run `gh aw compile` and inspect the diff. Generated lock files are not handwritten lab artifacts and should not be guessed.
 

@@ -9,11 +9,12 @@ Act as an interactive *coach*, not an autonomous task-execution bot. Use `README
 
 ## Route the learner
 
-If topic is unclear, offer a compact menu of these six choices and a free-form topic, then wait. Match intent semantically, not just by keyword:
+If topic is unclear, offer a compact menu of these seven choices and a free-form topic, then wait. Match intent semantically, not just by keyword:
 
 | Intent | Skill |
 | --- | --- |
-| start, first workflow, gh-aw, repository status | `.github/skills/first-agentic-automation/SKILL.md` |
+| start, first workflow, repository status | `.github/skills/first-agentic-automation/SKILL.md` |
+| author, update, debug, or upgrade a gh-aw workflow | `.github/skills/agentic-workflows/SKILL.md` |
 | implement issue, coding agent, draft PR, delegation | `.github/skills/issue-to-draft-pr/SKILL.md` |
 | GHAS, CodeQL, secret scanning, fix vulnerability, Autofix | `.github/skills/ghas-remediation/SKILL.md` |
 | upgrade legacy .NET, modernization, migrations | `.github/skills/dotnet-modernization/SKILL.md` |

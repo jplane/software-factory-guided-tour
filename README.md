@@ -11,11 +11,12 @@ This is an **AI-assisted guided tour** for field engineers exploring how GitHub 
 
 If your client can't select the agent, ask Copilot to read `.github/agents/learning-companion.agent.md` and the relevant skill in `.github/skills/`. You can also use the linked exercises as manual checklists.
 
-For extra help authoring agentic workflows or working with CodeQL, see the optional [GitHub skill suggestions and setup guidance](references/github-capabilities.md#optional-skills).
+The repository includes an [Agentic Workflows skill](.github/skills/agentic-workflows/SKILL.md) for clone-and-go design and review guidance; no local `gh-aw` CLI is needed to use it. The CLI is needed only for CLI operations such as initializing, compiling, or running workflows. See the [optional setup guidance](references/github-capabilities.md#optional-skills) for CLI, MCP, and CodeQL details.
 
 ## What you'll learn
 
 - [Your first agentic automation](.github/skills/first-agentic-automation/exercise.md): use GitHub Agentic Workflows to build a bounded repository-status report alongside conventional CI.
+- [Authoring Agentic Workflows](.github/skills/agentic-workflows/exercise.md): use the bundled skill immediately, then decide whether a sandbox and optional CLI are needed.
 - [From issue to draft PR](.github/skills/issue-to-draft-pr/exercise.md): delegate a small change, test it, and review the result.
 - [Security remediation](.github/skills/ghas-remediation/exercise.md): investigate a sandbox alert, make a fix, and verify it.
 - [.NET modernization](.github/skills/dotnet-modernization/exercise.md): assess a disposable app, plan an upgrade, and check for regressions.

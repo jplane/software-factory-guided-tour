@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import sys
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ('first-agentic-automation', 'issue-to-draft-pr', 'ghas-remediation', 'dotnet-modernization', 'workflow-observability', 'close-the-loop')
+SKILLS = ('first-agentic-automation', 'agentic-workflows', 'issue-to-draft-pr', 'ghas-remediation', 'dotnet-modernization', 'workflow-observability', 'close-the-loop')
 REQUIRED = ('README.md', 'AGENTS.md', '.github/copilot-instructions.md', '.github/agents/learning-companion.agent.md', '.github/workflows/catalog-ci.yml', 'CONTRIBUTING.md', '.gitignore', 'VALIDATION.md', 'learning/progress.template.md', 'learning/findings.template.md', 'examples/sample-app/tasklabels.py', 'examples/sample-app/tests/test_tasklabels.py', 'references/software-factory-principles.md', 'references/github-capabilities.md', 'references/security-landscape.md', 'references/modernization-landscape.md', 'references/observability-landscape.md')
 errors=[]
 def check(cond, why):
