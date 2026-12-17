@@ -1,4 +1,4 @@
-# FDE Learning Companion
+# GitHub Software Factories - A Guided Tour
 
 An interactive, GitHub-first learning menu for field engineers exploring **agentic software delivery / software factories**. Open this repository with GitHub Copilot CLI or a Copilot-enabled editor/app, choose a lab (or describe your question), and let the Learning Companion guide—not silently complete—the work. **No fixed curriculum.**
 
@@ -6,11 +6,11 @@ An interactive, GitHub-first learning menu for field engineers exploring **agent
 
 ## Quick start (5 minutes)
 
-1. Extract or clone this repository. Install Git, [GitHub CLI](https://cli.github.com/), and [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/get-started/using-github-copilot-cli), or open the folder in a supported Copilot-enabled app/editor. Ensure your account and organization allow these features. Run `gh auth status` and `copilot --version` where available.
-2. From the **root of this repository**, run `copilot`, then `/agent` and select **learning-companion**. Alternatively try `copilot --agent=learning-companion --prompt "Help me choose an FDE lab"`. In a Copilot app/editor, open this folder and select the repository custom agent if your client supports it; if not, ask Copilot to read `.github/agents/learning-companion.agent.md` and the desired `.github/skills/<lab>/SKILL.md` explicitly. App support varies by client/version/policy; check your client's agent picker.
-3. Say: **"Help me get from zero to my first agentic automation"**, **"Show me the labs"**, or **"I want to explore detection-to-remediation for security alerts"**. Let the companion check your environment before running any setup command.
-4. Use a **separate disposable sandbox repository** for exercises. Keep this learning catalog clean. The `examples/sample-app/` directory is a small Python starter that you can copy into the sandbox; see [sample README](examples/sample-app/README.md).
-5. Store your personal progress **outside this shared catalog**, e.g. `../fde-learning-private/progress.md` using [progress template](learning/progress.template.md). Use a private path and explicitly tell Copilot where to write. Don't commit progress, transcripts, secrets, customer data, or customer repository URLs to the shared catalog.
+- Clone this repository. Install Git, [GitHub CLI](https://cli.github.com/) and [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/get-started/using-github-copilot-cli), or open it in a Copilot-enabled app. Check access with `gh auth status` and `copilot --version` where available.
+- From this repository's root, run `copilot`, then `/agent` and select **learning-companion**. In an app, select the repository agent or ask Copilot to read `.github/agents/learning-companion.agent.md` and the relevant `.github/skills/<lab>/SKILL.md`.
+- Choose a lab: say **"Show me the labs"** or name a topic. Let the companion check your environment before setup.
+- Do exercises in a **separate disposable sandbox repository**, not this catalog. Copy the `examples/sample-app/` starter when useful; see [sample README](examples/sample-app/README.md).
+- Keep personal progress outside this shared catalog. Use the [progress template](learning/progress.template.md) and tell Copilot the private path you choose; don't commit progress, transcripts, secrets, customer data, or customer repository URLs here.
 
 If you do not have Copilot CLI/app access, the lab `exercise.md` files are usable as manual checklists. A manual walkthrough is **not** an executed agentic workflow.
 
