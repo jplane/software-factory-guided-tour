@@ -1,0 +1,21 @@
+name: Validate learning catalog
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify package and skill contracts
+        run: python3 scripts/validate_package.py
+      - name: Run sample app tests
+        run: python3 -m unittest discover -s examples/sample-app/tests -v
