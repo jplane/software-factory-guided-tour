@@ -5,7 +5,13 @@
 ## 1. Select target and baseline
 
 - Ask: Windows/.NET Framework or cross-platform .NET? What framework version, package dependencies, build commands and tests? Run `dotnet --info`, `dotnet --list-sdks`, `dotnet --list-runtimes`. Do not edit project settings yet.
-- **Preferred**: a small, intentionally older but supported-for-your-tools app under learner control, e.g. a safe public sample from [Microsoft .NET migration samples](https://github.com/Azure-Samples/dotnet-migration-copilot-samples). Verify its project requirements before choosing; do not claim this package includes a legacy .NET binary.
+- Choose a small, intentionally older app supported by your tools. Use a disposable copy under learner control; verify the sample's license and project requirements before choosing. This catalog does not include a legacy .NET binary.
+- **Suggested open-source targets:**
+  - [BookCatalog](https://github.com/microsoft/dotnet-modernization-for-beginners/tree/main/shared-legacy-app) (MIT): .NET Framework 4.8, ASP.NET MVC 5 and EF6; a focused starting point with a companion course. Requires Windows, Visual Studio web tools, IIS Express and SQL Server LocalDB. Its sample database can be replaced after model changes; use disposable data only.
+  - [eShopModernizing](https://github.com/dotnet-architecture/eShopModernizing) (MIT, archived): choose a legacy MVC, Web Forms, or WinForms/WCF application for a broader compatibility assessment. Windows and legacy .NET Framework tooling are needed; some documented container tooling and SDKs are outdated. Review requirements before using them.
+  - [Modernize monolith workshop](https://github.com/Azure-Samples/modernize-monolith-workshop) (MIT, archived): choose the [legacy web app](https://github.com/Azure-Samples/modernize-monolith-workshop/tree/main/2-upgrade-dotnet/2-upgrade-with-ghcp-modernization-app/StartSample) or [WinForms sample](https://github.com/Azure-Samples/modernize-monolith-workshop/tree/main/9-migrate-winforms/StartSample). Windows tooling is needed for the legacy projects. The full workshop includes Azure deployment; this lab does not require it.
+  - [Unicorn Shop](https://github.com/aws-samples/net-modernization/tree/master/MonolithicApplication) (MIT-0): a legacy monolith for assessing a strangler-fig migration. The surrounding workshop uses AWS resources; review its dependencies and do not provision resources without separate approval.
+- These are starting points, not verified runs: check the chosen app's current build and test prerequisites and establish a baseline before changing it. Review external scripts before running them; cloud deployment and associated costs require separate approval.
 - If no suitable older sample, with approval create a fresh throwaway unit-testable console app using the local SDK: `dotnet new console -n MigrationLab` and `dotnet new xunit -n MigrationLab.Tests` only if templates and package restore are available. This is a **modernization planning practice**, not a legacy upgrade; avoid faking migration work.
 - Capture `dotnet build` and `dotnet test` outputs, current target frameworks and behavioral cases. Agree on a supported target (prefer a currently supported LTS for real upgrades, after checking compatibility).
 
@@ -24,5 +30,10 @@
 ## 4. Record the comparison
 
 - Capture old→proposed target, actual changed files, pass/fail tests, unsupported APIs, data/identity risks, whether CI passed and what remains for ongoing stay-green updates. Sketch which tool assessed, which changed, which verified, and what would require Azure-specific work.
+
+## Optional: agentic status report
+
+- Consider a GitHub Agentic Workflow that summarizes a sanitized, non-sensitive modernization status note in the sandbox. Review its input scope, manual trigger, permissions and report-only output. If an existing approved workflow fits, run it manually with learner approval and compare its claims to the actual build, test and assessment evidence; otherwise keep this as a design discussion. See the [first agentic automation exercise](../first-agentic-automation/exercise.md) for workflow setup.
+- A report is not an upgrade, compatibility assessment, passing test, or deployment approval. Copilot modernization tools, deterministic tests and human review remain distinct parts of the exercise.
 
 **Verified done:** recorded baseline + assessment + one real code/config change, passing build/test and behavior evidence on target (or a precise failure with `partial`). **Fallback:** read-only assessment only; mark `walkthrough-only / blocked` if no .NET SDK or usable project.

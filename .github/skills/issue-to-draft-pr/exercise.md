@@ -19,4 +19,9 @@
 - Ask learner to review for edge cases (multiple spaces, punctuation, length semantics) and compare tests before/after. If an automated code review feature is available, treat it as advisory, not an approval or replacement for required checks/CODEOWNERS.
 - Keep the PR **draft** and human-owned. If code changes unexpectedly expanded scope, stop and re-scope; a failing test is not a reason to weaken requirements.
 
+## Optional: compare an agentic report
+
+- If the sandbox already has an approved GitHub Agentic Workflow, inspect its source, compiled lock, trigger and permissions. If it can safely read this PR's non-sensitive metadata, ask the learner to predict what a status report might miss; with approval, run it manually and compare its output with the actual diff and CI results. Do not have it modify the PR, approve, or merge.
+- If no suitable workflow exists, discuss a read-only report or use the [first agentic automation exercise](../first-agentic-automation/exercise.md) separately. A report is advisory; it does not replace tests, required checks, or human review of generated changes.
+
 **Verified done:** issue with criteria, actual draft PR linked to issue, visible relevant diff, tests/CI evidence and explicit human review next step. **Fallback:** local branch + test evidence with `partial`; no PR means not fully complete. Record chosen delegation path.
