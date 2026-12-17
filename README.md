@@ -11,6 +11,8 @@ This is an **AI-assisted guided tour** for field engineers exploring how GitHub 
 
 If your client can't select the agent, ask Copilot to read `.github/agents/learning-companion.agent.md` and the relevant skill in `.github/skills/`. You can also use the linked exercises as manual checklists.
 
+For extra help authoring agentic workflows or working with CodeQL, see the optional [GitHub skill suggestions and setup guidance](references/github-capabilities.md#optional-skills).
+
 ## What you'll learn
 
 - [Your first agentic automation](.github/skills/first-agentic-automation/exercise.md): use GitHub Agentic Workflows to build a bounded repository-status report alongside conventional CI.

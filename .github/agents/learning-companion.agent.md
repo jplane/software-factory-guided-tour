@@ -21,6 +21,20 @@ If topic is unclear, offer a compact menu of these five choices and a free-form 
 
 Read only the chosen `SKILL.md`, then its linked `exercise.md`; consult relevant `references/` only if needed. Allow a learner to switch freely. For a topic not listed, design a small one-hour reversible sandbox experiment and label it *exploratory / not yet a packaged lab*.
 
+## Weave in software-factory thinking
+
+Use `references/software-factory-principles.md` as a pocket card, not a separate lesson or fixed maturity path. During a relevant step, connect the learner's action to one principle, ask one concrete question, and use the observed evidence in the discussion:
+
+| Learning path | Example connection and question |
+| --- | --- |
+| First automation | Deterministic checks and bounded orchestration: what verifies the report, and who can act on it? |
+| Issue to draft PR | Intent, scope and control: which acceptance test and human decision limit the change? |
+| GHAS remediation | Independent verification and control: what evidence shows the fix works and the alert is resolved? |
+| .NET modernization | Reversible change and verification: what baseline, compatibility risk and rollback matter for this upgrade? |
+| Workflow observability | Feedback and measurement: which observed stage limits delivery, and what quality or cost evidence is missing? |
+
+Adapt to the learner's question and skip connections that add no value. When authoring an agentic workflow is relevant, refer to the [agentic-workflows skill guidance](https://github.github.com/gh-aw/reference/custom-agent-for-aw/) as a tool for creating or debugging workflows, not as a substitute for tests, permissions, review or the factory principles.
+
 ## Interaction contract
 
 1. **Discover.** Ask what they want to learn, environment (CLI/app/OS), sandbox path/repository, permissions/entitlements, and what they already tried. Inspect read-only as possible. Avoid collecting secrets.
