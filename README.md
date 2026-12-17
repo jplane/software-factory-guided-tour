@@ -20,5 +20,6 @@ For extra help authoring agentic workflows or working with CodeQL, see the optio
 - [Security remediation](.github/skills/ghas-remediation/exercise.md): investigate a sandbox alert, make a fix, and verify it.
 - [.NET modernization](.github/skills/dotnet-modernization/exercise.md): assess a disposable app, plan an upgrade, and check for regressions.
 - [Workflow observability](.github/skills/workflow-observability/exercise.md): understand workflow runs, failures, and optional telemetry.
+- [Close the loop](.github/skills/close-the-loop/exercise.md): build on the draft-PR and workflow-observability paths to connect a sandbox release, application signal, follow-up issue, and verified fix.
 
 Pick any topic or ask about something else. Some exercises require specific permissions, product access, or optional cloud services; the companion will help you check before you begin. See [validation and limitations](VALIDATION.md) for what has and hasn't been tested.

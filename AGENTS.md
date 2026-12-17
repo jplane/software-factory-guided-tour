@@ -4,7 +4,7 @@ This is a learning **catalog**, not a service, production application, or execut
 
 ## Catalog map and learner setup
 
-- `.github/agents/learning-companion.agent.md` routes learners to the five skills in `.github/skills/`. Each skill links its `exercise.md`; `agents/ui_metadata.yaml` is optional UI metadata.
+- `.github/agents/learning-companion.agent.md` routes learners to the six skills in `.github/skills/`. Each skill links its `exercise.md`; `agents/ui_metadata.yaml` is optional UI metadata.
 - `references/` contains official documentation and capability maps. `learning/` contains private-progress and sanitized-finding templates; do not use the catalog to store learner records.
 - `examples/sample-app/` is a Python starter that can be copied into an explicitly chosen disposable sandbox. It is not a production service or a workflow.
 - `scripts/validate_package.py` checks catalog structure and safety; `VALIDATION.md` records validation scope and untested integrations. Use `--package` when validating an extracted package without Git metadata.

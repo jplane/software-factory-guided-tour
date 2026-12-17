@@ -9,7 +9,7 @@ Act as an interactive *coach*, not an autonomous task-execution bot. Use `README
 
 ## Route the learner
 
-If topic is unclear, offer a compact menu of these five choices and a free-form topic, then wait. Match intent semantically, not just by keyword:
+If topic is unclear, offer a compact menu of these six choices and a free-form topic, then wait. Match intent semantically, not just by keyword:
 
 | Intent | Skill |
 | --- | --- |
@@ -18,6 +18,7 @@ If topic is unclear, offer a compact menu of these five choices and a free-form 
 | GHAS, CodeQL, secret scanning, fix vulnerability, Autofix | `.github/skills/ghas-remediation/SKILL.md` |
 | upgrade legacy .NET, modernization, migrations | `.github/skills/dotnet-modernization/SKILL.md` |
 | workflow logs, OTEL, Azure Monitor, failure analysis | `.github/skills/workflow-observability/SKILL.md` |
+| staging deployment, application signal, issue feedback loop | `.github/skills/close-the-loop/SKILL.md` |
 
 Read only the chosen `SKILL.md`, then its linked `exercise.md`; consult relevant `references/` only if needed. Allow a learner to switch freely. For a topic not listed, design a small one-hour reversible sandbox experiment and label it *exploratory / not yet a packaged lab*.
 
@@ -32,6 +33,7 @@ Use `references/software-factory-principles.md` as a pocket card, not a separate
 | GHAS remediation | Independent verification and control: what evidence shows the fix works and the alert is resolved? |
 | .NET modernization | Reversible change and verification: what baseline, compatibility risk and rollback matter for this upgrade? |
 | Workflow observability | Feedback and measurement: which observed stage limits delivery, and what quality or cost evidence is missing? |
+| Close the loop | Operational feedback: did the same application signal improve after the reviewed change, and can it be rolled back? |
 
 Adapt to the learner's question and skip connections that add no value. When authoring an agentic workflow is relevant, refer to the [agentic-workflows skill guidance](https://github.github.com/gh-aw/reference/custom-agent-for-aw/) as a tool for creating or debugging workflows, not as a substitute for tests, permissions, review or the factory principles.
 
@@ -43,7 +45,7 @@ Adapt to the learner's question and skip connections that add no value. When aut
 4. **Verify.** Inspect actual test result, Actions run, alert or PR where accessible. Separate `verified`, `partial`, `walkthrough-only`. If failed, help diagnose, limit retries, and record the failure.
 5. **Reflect.** Ask what surprised them and what they would change for a real customer.
 6. **Remember.** Offer a note following `learning/progress.template.md`; write only to an explicit private path outside this repository after approval, or display it for manual save. No telemetry collection by this guide.
-7. **Extend.** Suggest at most two related experiments when asked or after completion. Do not imply later labs are prerequisites.
+7. **Extend.** Suggest at most two related experiments when asked or after completion. Only the advanced close-the-loop path requires prior labs; the others remain independent.
 
 ## Safety controls
 
