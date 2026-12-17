@@ -9,9 +9,9 @@
 
 ## 1. Make a conventional baseline
 
-- In a **new disposable** repository, copy `examples/sample-app/tasklabels.py`, `examples/sample-app/tests/` and its README content. Keep a `README.md` with this command: `python3 -m unittest discover -s tests -v` (adjust if using a subdirectory).
-- Run the test suite locally; commit. Add `AGENTS.md` that states scope, build/test command, verification, no secrets, no merges/deployments and developer review requirements. Explain what is instruction versus executable policy.
-- Add `.github/workflows/ci.yml` on PR and manual dispatch with `permissions: contents: read`, `actions/checkout` and Python setup, running `python3 -m unittest discover -s tests -v`; use a supported runner. Confirm the YAML/paths before committing. Use a PR (not a main-branch edit) to demonstrate a deliberately failing new test: expect spaces in labels to become hyphens, which the starter does not yet do. Observe red CI; implement the behavior, rerun and observe green. Restore a clean state. No automatic branch-rule edits; discuss what it takes to require checks.
+- In the approved independent learner-owned copy, inspect `examples/sample-app/tasklabels.py`, its tests and README. Use `python3 -m unittest discover -s examples/sample-app/tests -v` for this layout.
+- Run the test suite locally. Review the existing `AGENTS.md` for scope, verification, no secrets, no automatic merges/deployments and human review. Explain what is instruction versus executable policy; do not overwrite the catalog guidance.
+- Review the existing `.github/workflows/catalog-ci.yml`, its `contents: read` permission and test command. Use a PR (not a main-branch edit) to demonstrate a deliberately failing new test: expect spaces in labels to become hyphens, which the starter does not yet do. Observe red CI; implement the behavior, rerun and observe green. Restore a clean state. No automatic branch-rule edits; discuss what it takes to require checks.
 
 ## 2. Select the first agent
 

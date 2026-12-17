@@ -1,6 +1,6 @@
-# Exercise — GHAS remediation
+# Exercise - close the security-remediation loop
 
-**Estimated:** 60 min. **Prerequisites:** approved sandbox with GitHub repository security settings access and (where applicable) code scanning/CodeQL entitlement; optional Copilot Autofix availability. See [official CodeQL setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types) and [Autofix](https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning).
+**Estimated:** 60-120 min. **Prerequisites:** the approved learner-owned copy from the [README](../../../README.md), GitHub Issues, security settings access and (where applicable) code scanning/CodeQL entitlement; optional Copilot Autofix and agentic-workflow availability. See [official CodeQL setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types) and [Autofix](https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning).
 
 ## 1. Map surface and access
 
@@ -15,6 +15,7 @@
 
 ## 3. Propose a bounded fix
 
+- A human checks for duplicate issues and records the finding, evidence, owner, scope, acceptance criteria, independent check, decision maker and feedback destination using the [shared handoff](../../../references/issue-handoff.md). With explicit approval, create the issue in the learner-owned copy. For a paper case, mark the issue and all later results synthetic; do not imply a real alert exists.
 - For an actual alert, inspect code path and tests. If the alert exposes **Autofix**, request its suggested fix only with explicit approval, check all changes and policy. Otherwise write a minimal human/Copilot-assisted remediation on a branch; compare blast radius, alternatives and possible regression.
 - Ask: "What functional test would fail if this fix altered valid behavior?" Add targeted tests. Prefer draft PR with a review summary. Never accept generated security code without inspection; Autofix is a suggestion, not proof.
 
@@ -22,10 +23,11 @@
 
 - Record baseline alert ID and scan state, relevant unit tests and diff; rerun scanning (or wait for PR/branch scan) and confirm the original alert is resolved in the applicable ref while no new alerts appeared. A passing build alone does not prove remediation; a dismissed alert alone does not prove a fix.
 - Obtain human/security owner review, classify remaining risk, document if false positive or blocked with rationale and evidence. No auto-merge, no actual dismissal without separately approved policy action.
+- Report the reviewed outcome and remaining risk back to the original finding or its owner. A code rescan is not evidence that deployed runtime exposure has decreased; observe deployment and runtime risk separately if applicable.
 
-## Optional: agentic reporting boundary
+## 5. Add agentic automation
 
-- Discuss how a GitHub Agentic Workflow could summarize **synthetic, non-sensitive** triage notes for human review, alongside CodeQL, Dependabot, or secret scanning. Specify its input, manual trigger, permissions and report-only output; do not expose real alert details or grant security-event access for this exercise.
-- If an existing sandbox workflow is approved and limited to those inputs, run it manually only with learner approval, then compare its report to the synthetic notes. Otherwise this is a design-only discussion. It cannot confirm remediation, dismiss alerts, replace a re-scan, or approve a PR. See the [first agentic automation exercise](../first-agentic-automation/exercise.md) for workflow setup.
+- Follow [add agentic automation](../../../references/agentic-extension.md), using synthetic, non-sensitive security triage notes as the input. Review a manually triggered report against the original notes. Do not expose real alert details or grant security-event access by default.
+- A report cannot confirm remediation, dismiss alerts, replace a re-scan, or approve a PR. If an actual run is blocked, record the deterministic result separately from the agentic walkthrough.
 
-**Verified done:** an actual alert (or zero-alert initial scan, labeled accordingly), documented triage, tested remedial PR where applicable, completed re-scan and human review decision. **Fallback:** `walkthrough-only` paper case with no assertion of executed scanning/Autofix.
+**Verified:** actual alert, owned issue, tested remedial PR, completed re-scan, human review and feedback, plus a reviewed agentic run. **Partial:** missing scan, fix, feedback or agentic execution. **Walkthrough-only:** paper case with no assertion of executed scanning or Autofix; a zero-alert scan is a healthy observation, not a remediation.

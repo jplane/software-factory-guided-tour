@@ -1,26 +1,28 @@
 # GitHub Software Factories - A Guided Tour
 
-This is an **AI-assisted guided tour** for field engineers exploring how GitHub and AI can help teams build and maintain software. Choose a topic and work through it with a Learning Companion that coaches you, rather than doing everything for you. There's no fixed curriculum.
+Learn agentic software-factory patterns by closing a real feedback loop with GitHub Issues, pull requests, checks and a Learning Companion. The companion coaches one step at a time; it does not make release decisions for you.
 
-## How it works
+## Choose a path
 
-- Clone this repository and open it in a Copilot-enabled app or editor. To use [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/get-started/using-github-copilot-cli), run `copilot` from the repository root, then `/agent` and select **learning-companion**.
-- Ask **"Show me the labs"** or describe what you want to learn. The companion will explain each step, help you try it, and check what actually happened.
-- Work in a **separate disposable sandbox**, not this guide. The companion will help you check access and ask before making changes. Keep personal notes and sensitive information outside this repository.
-- With your permission, the companion can keep a private journal of your progress in a location you choose outside this repository. Point your AI to it anytime to revisit what you've learned or decide what to explore next.
+1. **[Close the bug-fix loop](.github/skills/close-the-loop/exercise.md)** (recommended): run a local app, automatically report a synthetic defect to GitHub Issues, fix it, repeat the probe, then add agentic automation to a handoff.
+2. **[Close the security-remediation loop](.github/skills/ghas-remediation/exercise.md)**: triage a security finding, verify a fix and rescan, then add agentic automation to a handoff.
+3. **[Close the .NET modernization loop](.github/skills/dotnet-modernization/exercise.md)**: assess and baseline an app, verify a bounded upgrade, then add agentic automation to a handoff.
 
-If your client can't select the agent, ask Copilot to read `.github/agents/learning-companion.agent.md` and the relevant skill in `.github/skills/`. You can also use the linked exercises as manual checklists.
+Each path uses a [shared issue handoff](references/issue-handoff.md). Deterministic checks and human decisions remain independent of agent output. Agentic workflows are introduced *within* the chosen path; their CLI, inference access and costs are checked before use.
 
-The repository includes an [Agentic Workflows skill](.github/skills/agentic-workflows/SKILL.md) for clone-and-go design and review guidance; no local `gh-aw` CLI is needed to use it. The CLI is needed only for CLI operations such as initializing, compiling, or running workflows. See the [optional setup guidance](references/github-capabilities.md#optional-skills) for CLI, MCP, and CodeQL details.
+## Create your sandbox copy
 
-## What you'll learn
+The published catalog is the guide, not the execution target. Create an **independent disposable copy** in your own GitHub account, not a fork. The Companion can guide each step after you explicitly choose and approve the local path, account, repository name, visibility and side effects:
 
-- [Your first agentic automation](.github/skills/first-agentic-automation/exercise.md): use GitHub Agentic Workflows to build a bounded repository-status report alongside conventional CI.
-- [Authoring Agentic Workflows](.github/skills/agentic-workflows/exercise.md): use the bundled skill immediately, then decide whether a sandbox and optional CLI are needed.
-- [From issue to draft PR](.github/skills/issue-to-draft-pr/exercise.md): delegate a small change, test it, and review the result.
-- [Security remediation](.github/skills/ghas-remediation/exercise.md): investigate a sandbox alert, make a fix, and verify it.
-- [.NET modernization](.github/skills/dotnet-modernization/exercise.md): assess a disposable app, plan an upgrade, and check for regressions.
-- [Workflow observability](.github/skills/workflow-observability/exercise.md): understand workflow runs, failures, and optional telemetry.
-- [Close the loop](.github/skills/close-the-loop/exercise.md): build on the draft-PR and workflow-observability paths to connect a sandbox release, application signal, follow-up issue, and verified fix.
+1. Check `git --version`, `gh auth status`, your account's repository-creation policy, Actions and Copilot access, and potential billing. Choose private visibility if available. Use only synthetic data; private visibility does not eliminate exposure risk.
+2. Export a clean copy of this catalog's tracked files into a new empty directory, without its `.git` history or remotes. For example, after approving both paths, run `mkdir /path/to/empty-sandbox`, then `git -C /path/to/catalog archive HEAD | tar -x -C /path/to/empty-sandbox`. Inspect the files and workflow triggers. In the new directory run `git init -b main`, `git add .` and `git commit -m "Initialize learning sandbox"`. The export is the committed `HEAD`, not uncommitted changes.
+3. With explicit approval for the exact target and visibility, create the independent GitHub repository and push the copy. For example, from that directory, after checking `gh repo create --help`, use `gh repo create OWNER/REPO --private --source=. --remote=origin --push` if supported. The existing catalog CI runs on push and may consume Actions minutes.
+4. Verify `gh repo view --json nameWithOwner,url,isPrivate`, `git remote -v` and the Actions settings in the copy before continuing. Never target the original catalog. If repository creation or Actions is unavailable, use a clearly labeled walkthrough instead.
 
-Pick any topic or ask about something else. Some exercises require specific permissions, product access, or optional cloud services; the companion will help you check before you begin. See [validation and limitations](VALIDATION.md) for what has and hasn't been tested.
+Use the copy itself for sandbox issues, PRs and workflows. Keep credentials, customer data and learner journals outside it. Review workflow permissions and costs; every material change, issue write, agent run, merge and deployment has an explicit approval checkpoint. No auto-merge or automatic deployment.
+
+## Start the companion
+
+Open the **copy** in a supported Copilot app or editor. With [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/get-started/using-github-copilot-cli), run `copilot` there, select `learning-companion` using `/agent`, and ask for a path. If your client cannot select it, read `.github/agents/learning-companion.agent.md` and the selected skill as a manual checklist.
+
+Supporting skills for issue-to-PR, workflow observability and agentic-workflow authoring remain available as deeper references, not separate required paths. See [validation and limitations](VALIDATION.md) for what has and has not been exercised.

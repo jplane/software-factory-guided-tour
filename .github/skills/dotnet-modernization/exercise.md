@@ -1,6 +1,6 @@
-# Exercise — .NET modernization
+# Exercise - close the .NET modernization loop
 
-**Estimated:** 90 min. **Prerequisites:** compatible .NET SDK and build machine, disposable app, regression tests. Optional GitHub Copilot Upgrade/Modernization agent (availability and policy vary); Azure resources not needed for this lab.
+**Estimated:** 90-150 min. **Prerequisites:** the approved learner-owned GitHub copy from the [README](../../../README.md), GitHub Issues, compatible .NET SDK and build machine, disposable app and regression tests. Optional GitHub Copilot Upgrade/Modernization agent and agentic workflow access vary by policy; Azure is not needed.
 
 ## 1. Select target and baseline
 
@@ -20,6 +20,7 @@
 - If supported, launch [GitHub Copilot Upgrade](https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview) or [GitHub Copilot modernization for .NET](https://learn.microsoft.com/en-us/dotnet/azure/migration/appmod/overview) in available IDE/CLI; follow current setup and open its generated assessment/plan rather than inventing commands. For Azure migration cases, assess hosting, configuration and services separately.
 - Otherwise manually inventory TFMs, NuGet libraries, obsolete APIs, data/identity flows, platform-specific dependencies, test coverage and rollback. Record **compatibility blockers and unknowns** before changes.
 - Ask learner to choose one limited modification and predict which regression might surface. Require a branch and explicit approval before changing dependencies/TFMs.
+- A human checks for duplicate issues and records the assessment, evidence, owner, scope, acceptance criteria, independent check, decision maker and feedback destination using the [shared handoff](../../../references/issue-handoff.md). With explicit approval, create the issue in the learner-owned copy. Ensure the chosen sample and license permit copying it into that repository; otherwise stop or keep the exercise a walkthrough.
 
 ## 3. Perform one bounded upgrade
 
@@ -30,10 +31,11 @@
 ## 4. Record the comparison
 
 - Capture old→proposed target, actual changed files, pass/fail tests, unsupported APIs, data/identity risks, whether CI passed and what remains for ongoing stay-green updates. Sketch which tool assessed, which changed, which verified, and what would require Azure-specific work.
+- Have the human owner review the change and report results and remaining risks back to the original assessment. An assessment or successful build alone does not establish preserved behavior.
 
-## Optional: agentic status report
+## 5. Add agentic automation
 
-- Consider a GitHub Agentic Workflow that summarizes a sanitized, non-sensitive modernization status note in the sandbox. Review its input scope, manual trigger, permissions and report-only output. If an existing approved workflow fits, run it manually with learner approval and compare its claims to the actual build, test and assessment evidence; otherwise keep this as a design discussion. See the [first agentic automation exercise](../first-agentic-automation/exercise.md) for workflow setup.
+- Follow [add agentic automation](../../../references/agentic-extension.md), using a sanitized modernization issue and baseline as input. Run a manually triggered report with approval and compare its claims to actual build, test and assessment evidence. If access is missing, record the deterministic result separately from the agentic walkthrough.
 - A report is not an upgrade, compatibility assessment, passing test, or deployment approval. Copilot modernization tools, deterministic tests and human review remain distinct parts of the exercise.
 
-**Verified done:** recorded baseline + assessment + one real code/config change, passing build/test and behavior evidence on target (or a precise failure with `partial`). **Fallback:** read-only assessment only; mark `walkthrough-only / blocked` if no .NET SDK or usable project.
+**Verified:** baseline, assessment, owned issue, reviewed real change, passing build/test and behavioral comparison, feedback to the assessment, and an observed agentic run. **Partial:** a precise missing or failed step. **Walkthrough-only:** no .NET SDK or usable project; do not imply an upgrade ran.

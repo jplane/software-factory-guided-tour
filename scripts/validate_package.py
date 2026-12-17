@@ -5,7 +5,7 @@ import re
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ('first-agentic-automation', 'agentic-workflows', 'issue-to-draft-pr', 'ghas-remediation', 'dotnet-modernization', 'workflow-observability', 'close-the-loop')
-REQUIRED = ('README.md', 'AGENTS.md', '.github/copilot-instructions.md', '.github/agents/learning-companion.agent.md', '.github/workflows/catalog-ci.yml', 'CONTRIBUTING.md', '.gitignore', 'VALIDATION.md', 'learning/progress.template.md', 'learning/findings.template.md', 'examples/sample-app/tasklabels.py', 'examples/sample-app/tests/test_tasklabels.py', 'references/software-factory-principles.md', 'references/github-capabilities.md', 'references/security-landscape.md', 'references/modernization-landscape.md', 'references/observability-landscape.md')
+REQUIRED = ('README.md', 'AGENTS.md', '.github/copilot-instructions.md', '.github/agents/learning-companion.agent.md', '.github/workflows/catalog-ci.yml', 'CONTRIBUTING.md', '.gitignore', 'VALIDATION.md', 'learning/progress.template.md', 'learning/findings.template.md', 'examples/sample-app/tasklabels.py', 'examples/sample-app/lab_server.py', 'examples/sample-app/probe.py', 'examples/sample-app/bug_intake.py', 'examples/sample-app/lab-bug-intake.workflow.yml', 'examples/sample-app/tests/test_tasklabels.py', 'examples/sample-app/tests/test_lab_loop.py', 'references/issue-handoff.md', 'references/agentic-extension.md', 'references/software-factory-principles.md', 'references/github-capabilities.md', 'references/security-landscape.md', 'references/modernization-landscape.md', 'references/observability-landscape.md')
 errors=[]
 def check(cond, why):
     if not cond: errors.append(why)
@@ -38,9 +38,9 @@ for f in ROOT.rglob('*.md'):
         target=link.split('#')[0]
         if target: check((f.parent/target).exists(), f'broken link: {f.relative_to(ROOT)} -> {link}')
     check('[TODO' not in text and '[PLACEHOLDER' not in text, f'placeholder {f.relative_to(ROOT)}')
-check(not list(ROOT.glob('.github/workflows/*.lock.yml')), 'packaged agentic lock workflow')
 check(not list(ROOT.rglob('*.env')), 'packaged .env file')
 package_mode = '--package' in sys.argv[1:]
+check(not package_mode or not list(ROOT.glob('.github/workflows/*.lock.yml')), 'packaged agentic lock workflow')
 check(not package_mode or not (ROOT/'.git').exists(), 'packaged .git metadata')
 if errors:
     for error in errors: print('FAIL',error)
