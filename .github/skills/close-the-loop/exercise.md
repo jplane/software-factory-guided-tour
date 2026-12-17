@@ -1,32 +1,39 @@
 # Exercise - close the bug-fix loop
 
-**Estimated:** 120-180 minutes, excluding account setup. **Prerequisites:** the independent learner-owned GitHub copy from the [README](../../../README.md), Git, Python 3, `gh`, permission to dispatch Actions workflows and write issues and PRs, and enabled GitHub Issues and Actions. Copilot coding agent and `gh-aw` are optional for the first loop. No Azure, production service or customer data is needed. The companion coaches and verifies each checkpoint; it does not merge or deploy.
+**Prerequisites:** the private copy and dev container from the [README](../../../README.md), GitHub Issues and Actions, and permissions to dispatch workflows and create issues/PRs. Check cost and policy first. Copilot coding agent and `gh-aw` are optional. No Azure or customer data is needed.
 
-The sample is intentionally unhealthy only at `/lab-probe`. It binds to `127.0.0.1`; its JSON response and timestamped console log are local application telemetry. The workflow receives only the synthetic revision, not the log or request body. This is **local staging**, not hosted monitoring.
+## 1. Prepare and observe
 
-## 1. Prepare the approved copy
+- Confirm the private remote, `gh auth status`, baseline SHA, human owner, cleanup and rollback. Create and push `lab/bug` from the recorded baseline as described in the README. Review the [app](../../../examples/sample-app/README.md), CI and pre-registered manual `.github/workflows/lab-bug-intake.yml`: it grants `issues: write` and may create an issue or comment. Its workflow file must remain on the default branch for manual dispatch.
+- In the container, build and test: `dotnet build examples/sample-app/FactoryLab.csproj` then `python3 -m unittest discover -s examples/sample-app/tests -v`. Inspect the actual CI run. CI is a check, not an app signal.
+- With approval for a disposable staging path **inside the container**, create a separate local clone of the copy, e.g. `git clone --no-hardlinks --no-checkout . /tmp/factory-lab-staging`, then `git -C /tmp/factory-lab-staging checkout --detach <baseline-sha>`. The path must not already exist. Verify `git -C /tmp/factory-lab-staging rev-parse HEAD` and `git -C /tmp/factory-lab-staging status --porcelain`. Never attribute uncommitted changes to a revision.
+- In a terminal, `cd /tmp/factory-lab-staging`, build, then run `LAB_REVISION="$(git rev-parse HEAD)" dotnet run --no-build --project examples/sample-app/FactoryLab.csproj`. In another terminal in the same directory run `python3 examples/sample-app/probe.py`. Expect HTTP 503, `unavailable`, timestamp and revision; the app logs the request. Exit 1 means the known defect, 2 means invalid signal or connection failure. This is local staging, not hosted monitoring.
 
-- Check `gh auth status`, `gh repo view --json nameWithOwner,url,isPrivate`, `git remote -v`, Actions and Issues availability, permissions, visibility and billing. Verify the target is your copy, not the catalog. Review the [sample README](../../../examples/sample-app/README.md), CI and example intake workflow. Agree on a separate local staging worktree, synthetic data, human owner, cleanup and rollback.
-- The intake workflow is shipped as an **inactive example**, not in `.github/workflows/`. Explain that installing it grants its job `issues: write`, that it can create an issue or comment, and that Actions consumes minutes. With explicit approval, copy `examples/sample-app/lab-bug-intake.workflow.yml` to `.github/workflows/lab-bug-intake.yml` in your copy. Review the diff, open a PR, inspect CI and have the learner decide whether to merge it. `workflow_dispatch` must be on the default branch before it can run.
-- Run `python3 -m unittest discover -s examples/sample-app/tests -v`. Inspect the catalog CI run via `gh run list --limit 10` and `gh run view <run-id>`. Record the actual URL and conclusion; CI is a check, not an application signal.
+## 2. Turn the signal into owned work
 
-## 2. Deploy locally and report a signal
+- Explain and obtain approval for the exact `OWNER/REPO` and issue/comment side effect. Run `python3 examples/sample-app/probe.py --report OWNER/REPO --ref lab/bug`. Only the known 503 dispatches intake, sending the reported revision. A dispatch is not proof of success: inspect the actual Actions run and issue. Intake deduplicates open issues by a path-ref marker and serializes runs, but pending Actions runs can be replaced; it is not a durable queue.
+- A person verifies the signal, checks for other duplicates, triages it, names an owner, and completes the [shared issue handoff](../../../references/issue-handoff.md). Stop if intake fails.
 
-- From the copy, select a reviewed, committed revision containing the intake workflow. With approval for the exact staging path, create a detached worktree: `git worktree add --detach <staging-path> <reviewed-full-sha>`. Confirm `git -C <staging-path> rev-parse HEAD` and `git -C <staging-path> status --porcelain`; do not attribute uncommitted changes to that revision.
-- In the staging worktree, run `python3 examples/sample-app/lab_server.py --revision "$(git rev-parse HEAD)"`. In a second terminal in that worktree, run `python3 examples/sample-app/probe.py`. Expected: a JSON record with HTTP 503, status `unavailable`, timestamp and revision; the server prints the corresponding timestamped request log. The probe exits 1 for the known defect, 2 for an invalid response or connection failure. Record both actual signals and the revision.
-- Explain the exact issue/comment side effect and obtain approval for the identified `OWNER/REPO`. Then run `python3 examples/sample-app/probe.py --report OWNER/REPO`. Only a matching synthetic 503 dispatches the workflow; a successful dispatch is **not** proof the workflow succeeded. This uses `gh` authentication and sends the full reported revision to GitHub. Inspect the Actions run and issue. The workflow searches open issues for a fixed marker; it creates one or adds a comment to the existing one. It serializes runs, but Actions can replace a pending run; it is a teaching example, not a durable high-volume queue.
-- A person verifies the observation, checks for other duplicates, accepts or rejects triage, names an owner, and completes the [shared issue handoff](../../../references/issue-handoff.md). If the dispatch, run or issue fails, stop and diagnose; do not claim intake succeeded.
+## 3. See the independent gate reject a first attempt
 
-## 3. Make the independent check reject an attempt
+- From `lab/bug`, create a worker branch. Have the learner add a regression test to `LiveAppTests` in `examples/sample-app/tests/test_lab_loop.py`, independent of the worker implementation:
 
-- On a new branch, ask the learner to write a regression test expecting `/lab-probe` to return HTTP 200 and JSON status `ok`, retaining the probe identity and revision. The existing `test_lab_loop.py` shows how to start a local `HTTPServer` in a test. Keep the test separate from the worker's implementation.
-- With approval, have the worker produce an intentionally incomplete **test-only first draft**, push it and open a draft PR linked to the issue. Observe the independent catalog CI reject it because the new test fails against the 503 response. This staged first attempt makes the gate visible; do not imply an agent independently made a mistake. If the check does not fail for the intended reason, stop.
-- Ask the worker to correct the app without weakening the regression test. Run the tests and inspect the new CI run and diff. A person reviews the change, validates the issue criteria and decides whether to merge. Use manual implementation if coding-agent access is unavailable and label it accordingly.
+  ```python
+  def test_probe_is_healthy(self):
+      status, body = probe.probe(self.port)
+      self.assertEqual(status, 200)
+      self.assertEqual(body["status"], "ok")
+      self.assertEqual(body["probe"], "factory-lab")
+      self.assertEqual(body["revision"], REVISION)
+  ```
 
-## 4. Verify the fix, then extend the loop
+- With approval, push this intentionally incomplete **test-only first draft** and create a draft PR **targeting `lab/bug`**, explicitly linked to the issue. Verify effective rules and reviews for that base. Observe the actual catalog CI reject the 503 for the intended reason; do not imply an agent independently made a mistake. Stop if the check does not fail as expected.
+- Ask a worker to correct the app and its request log without weakening the regression. Run the build and tests and inspect the new CI and diff. A person reviews, checks acceptance criteria and decides whether to merge into `lab/bug`. Manual implementation is a labeled fallback if agent access is unavailable.
 
-- After a human-approved merge, stop the old local server. With separate approval, check out the reviewed fixed commit in the staging worktree and start the same server command with its full revision. Repeat `python3 examples/sample-app/probe.py` without `--report`; compare the observed HTTP 200, `ok`, server log and revision to the original signal. A green check alone is not proof of the application outcome. A human decides whether the issue is ready for closure.
-- With separate approval, optionally practice rollback to the recorded original revision and verify the revision and expected 503; restore the fix only with another approval. Stop the server and remove only the approved staging worktree with `git worktree remove <staging-path>` after inspecting its state. Rollback is a safety drill, not the fix.
-- Choose a handoff, such as proposing triage from the new issue, and follow [add agentic automation](../../../references/agentic-extension.md). A manually triggered report is the first step, not an automatic merge or release.
+## 4. Re-probe after a human decision
 
-**Verified:** actual local revision and failing signal, Actions intake run and issue, independent red then green check, reviewed fix, fixed local revision and repeated successful probe, plus an actual reviewed agentic run. **Partial:** record exactly which evidence is missing. **Walkthrough-only:** discuss an invented sequence without claiming issues, runs, deployments or results. Store private notes only at the learner's nominated location outside the repository.
+- After the human-approved merge, stop the old server. With separate approval, check out the reviewed `lab/bug` merge SHA in the staging clone, verify clean state, build and start it using the same command. Repeat the probe **without** `--report`; compare the HTTP 200, `ok`, log and actual revision with the original signal. A person decides whether to close the issue; a path-branch PR does not auto-close it.
+- Optionally practice a separately approved rollback to the original SHA and observe the 503, then restore the fix only with another approval. Stop the server; remove only the explicitly approved staging clone after inspecting it. Rollback is a drill, not the fix.
+- Follow [add agentic automation](../../../references/agentic-extension.md) on the same issue. A report cannot approve release.
+
+**Verified:** actual signal and revision, intake issue, red then green independent check, reviewed fix, repeated successful probe and reviewed agentic run. **Partial:** list missing evidence. **Walkthrough-only:** no claimed issues, runs or results. Keep private notes outside the repository.

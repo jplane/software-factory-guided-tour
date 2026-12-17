@@ -1,4 +1,4 @@
-# Example only: copy to .github/workflows/lab-bug-intake.yml in the learner's sandbox.
+# Manual intake for an explicitly approved learner-owned sandbox.
 name: Lab bug intake
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
   contents: read
   issues: write
 concurrency:
-  group: lab-bug-intake
+  group: lab-bug-intake-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   intake:

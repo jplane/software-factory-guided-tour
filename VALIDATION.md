@@ -1,26 +1,19 @@
 # Validation and readiness
 
-## Evidence levels
-
-| Area | Evidence | What it does not establish |
-| --- | --- | --- |
-| Catalog CI | [Run 50147175904](https://github.com/jplane/software-factory-guided-tour/actions/runs/50147175904) passed on `main` at `96e7685e7589c70278c6d421e4223a5ab3e300eb` on 2026-12-17. | It predates the three-path and local-intake changes; it does not verify the current revision or any hosted lab. |
-| Supported-client routing | Seven internal skill routes are structurally checked; the learner-facing menu has three paths. | Actual discovery and coaching in a supported client remain unverified. |
-| Local bug loop | The starter, probe, issue-intake example and stdlib tests are included. | A complete learner-operated GitHub intake, reviewed PR, local release, repeated probe and rollback have not yet been recorded. |
-| Security / modernization | Exercises and synthetic handoffs are documented. | No live security remediation, rescan, .NET upgrade or runtime-risk reduction is claimed. |
-| Agentic extension | Each path links to bounded authoring and review guidance. | No compiled workflow, inference run or safe output is claimed without an observed run. |
+The bundled ASP.NET Core app, Python stdlib probe/intake tests, manual workflows and side-by-side SDK container are learning assets, not production infrastructure. The .NET 8 baseline is unsupported and must remain disposable.
 
 ## Local checks
 
 ```sh
-python3 scripts/validate_package.py
+dotnet --list-sdks
+dotnet --list-runtimes
+dotnet build examples/sample-app/FactoryLab.csproj
 python3 -m unittest discover -s examples/sample-app/tests -v
+python3 scripts/validate_package.py
 ```
 
-The package checker validates skill metadata, agent routes, required files and local Markdown links and rejects `.env` files. In `--package` mode it also rejects Git metadata and packaged compiled agentic locks. Source-mode validation permits compiled locks so a learner's approved agentic workflow does not break their own CI. These checks do not validate GitHub permissions, Actions semantics, live integrations or product entitlements.
+The package checker validates required files, routes, metadata and local Markdown links and rejects `.env` files. In `--package` mode it also rejects Git metadata and unexpected generated workflow locks, while allowing only the bundled `lab-agent.lock.yml`. These are structural checks, not proof of security, permissions or GitHub semantics.
 
-## Evidence still needed
+The pinned combined image was exercised on Linux x64 with SDKs 8.0.428 and 10.0.405 and both ASP.NET Core runtimes. The sample built and its tests passed on both targets; the .NET 10 startup log identified its runtime. In temporary copies the documented bug regression failed then passed after correction, and the controlled HTML-encoding regression failed after injection and passed after restoration. These local simulations do not establish GitHub or scanner behavior. The two official image manifests include Linux x64 and arm64, but native Windows x64, Apple Silicon Macs and a dev-container editor session have not been verified. A non-root SDK may print a first-run workload-verification warning; no optional workloads are required by the app. Do not run `dotnet workload update` merely to silence it.
 
-In an explicitly approved independent learner-owned copy, capture a **sanitized** record of the actual issue, intake run, red and green independent checks, reviewed PR commit, local staging revisions, before-and-after probe and, if performed, rollback. Identify human actions and simulated or blocked steps. Do not publish private URLs, customer data or learner records; publish a sanitized record only with permission.
-
-Separately verify supported-client routing, approved `gh-aw` authoring and execution, any GHAS scan/Autofix entitlement, any .NET upgrade and behavior comparison, and optional telemetry export where those are available. Missing evidence is `partial` or `walkthrough-only`, not a pass.
+The agentic source was compiled locally, not executed. Live GitHub intake, PR checks/rules on path bases, CodeQL branch finding and rescan, Autofix, agent inference, supported-client coaching and full learner-operated release loops remain unverified. A genuine scan or agent run requires applicable access, permissions, configuration and explicit approval. Record missing results as partial or walkthrough-only, not passes. Store evidence privately outside the repository and sanitize it before sharing.

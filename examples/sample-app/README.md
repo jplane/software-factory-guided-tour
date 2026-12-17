@@ -1,14 +1,16 @@
-# Local bug-loop sample
+# Shared local lab app
 
-This stdlib-only Python sample is for an **independent learner-owned copy** of the catalog, not the upstream catalog. It has no credentials, cloud dependency or production deployment. `lab_server.py` binds only to localhost and intentionally returns 503 for `/lab-probe`; `probe.py` observes it and, only with `--report OWNER/REPO`, dispatches an approved GitHub workflow. `tasklabels.py` remains a small CLI for supporting exercises.
+This disposable ASP.NET Core app supports all three exercises in a private learner-owned copy. It binds to `127.0.0.1` inside the dev container. `/lab-probe` deliberately returns a synthetic 503; `/greet` HTML-encodes input in the clean baseline. The security path introduces and removes its flaw only after approval. The Python stdlib probe and intake helper are not the application.
 
-Follow the [bug-fix exercise](../../.github/skills/close-the-loop/exercise.md) for staging, approvals, issue intake, fix and cleanup. The inactive `lab-bug-intake.workflow.yml` must be reviewed and copied into the learner's `.github/workflows/` before dispatch. It uses `issues: write`, deduplicates by a fixed marker among open issues and comments on a match; duplicate checks are not a guarantee against external concurrent writers or replaced pending Actions runs.
-
-From the copy:
+From the copy's root in the dev container:
 
 ```sh
+dotnet --version
+dotnet build examples/sample-app/FactoryLab.csproj
 python3 -m unittest discover -s examples/sample-app/tests -v
-python3 examples/sample-app/tasklabels.py "My First Task" open
+LAB_REVISION="$(git rev-parse HEAD)" dotnet run --no-build --project examples/sample-app/FactoryLab.csproj
 ```
 
-The server's supplied revision is an operator assertion: verify the staged worktree is clean and its HEAD matches it. The intake run records a synthetic signal, not independently verified production telemetry.
+In another container terminal, run `python3 examples/sample-app/probe.py`. Stop the app with Ctrl+C. `LAB_REVISION` is an operator assertion, not attestation: verify the staged checkout is clean and its HEAD matches it.
+
+The pre-registered manual `.github/workflows/lab-bug-intake.yml` requires explicit approval before dispatch and has `issues: write`. It creates an issue or comments on a match scoped to the path ref. It is an educational example, not a durable queue or a guarantee against external concurrent writers or replaced pending Actions runs. The signal is synthetic, not independently verified production telemetry.

@@ -1,22 +1,22 @@
 # Exercise — issue to draft PR
 
-**Estimated:** 60 min. **Prerequisites:** disposable GitHub repo and collaborator rights to create issues, branches/PRs; test command; Copilot CLI/app or Copilot coding agent if enabled. Optional: reuse sample app from `examples/sample-app/`.
+**Prerequisites:** the private copy and dev container from the [README](../../../README.md), collaborator rights to create issues and branches/PRs, and optional Copilot CLI/app or coding agent.
 
 ## 1. Write a narrow issue
 
-- Ask the learner to author the issue: **"Normalize whitespace in task labels"**. Acceptance criteria: `normalize_label("My First Task") == "my-first-task"`; preserve 32-character cap, strip unsafe punctuation, and retain existing state validation. Exclusions: no auth, dependency, workflows, deployment or broad refactors.
+- Start `lab/bug` from the recorded baseline as in the README. Ask the learner to author the issue: **"Restore the local lab probe"**. Acceptance: `/lab-probe` returns HTTP 200 and status `ok`, retaining the probe identity and revision. Exclusions: no auth, dependency, workflows, deployment or broad refactors.
 - Have learner predict two tests and likely touched files. Require one human-scoped issue and explicit approval before `gh issue create`. Record its real number/link.
 
 ## 2. Choose delegation mode
 
 - **Coding agent available:** Check policy, entitlement and repository agent setup. With learner approval, assign the narrow issue to the GitHub Copilot coding agent using the GitHub UI or current supported mechanism; tell it to produce a *draft* PR and cite the tests. Do not assume the assignment method or draft behavior without checking the UI and final PR state.
-- **Copilot CLI available:** On a fresh `lab/normalize-label` branch, ask Copilot: "Propose minimal changes for issue #N, state a test plan first; edit only `examples/sample-app/tasklabels.py` and focused tests; do not commit/push without asking." Inspect the diff and locally verify. With approval, commit/push and create a draft PR using `gh pr create --draft --title "Normalize task label spaces" --body "Closes #N ..."`. Verify `isDraft` in the PR; never rely on wording alone.
+- **Copilot CLI available:** On a worker branch from `lab/bug`, ask Copilot: "Propose minimal changes for issue #N, state a test plan first; edit only `examples/sample-app/Program.cs` and focused tests; do not commit/push without asking." Inspect the diff and verify locally. With approval, push and create a draft PR targeting `lab/bug`, explicitly linking the issue. Verify `isDraft` and `baseRefName`; path-branch PRs do not automatically close issues.
 - **No Copilot entitlement:** The learner may implement manually; label outcome **manual fallback** rather than agent delegation.
 
 ## 3. Verify and review
 
-- Run `python3 -m unittest discover -s examples/sample-app/tests -v` in the learner-owned copy or the relevant project's test suite. Review `git diff --check`, `git diff --stat`, CI run and `gh pr view <number> --json isDraft,url,title`. Confirm changed files match exclusions and that no secrets or unrelated dependency churn appear.
-- Ask learner to review for edge cases (multiple spaces, punctuation, length semantics) and compare tests before/after. If an automated code review feature is available, treat it as advisory, not an approval or replacement for required checks/CODEOWNERS.
+- Build with `dotnet build examples/sample-app/FactoryLab.csproj`, then run `python3 -m unittest discover -s examples/sample-app/tests -v`. Review `git diff --check`, `git diff --stat`, CI run and `gh pr view <number> --json isDraft,url,title,baseRefName`. Confirm changes match exclusions.
+- Ask the learner to review status, response identity and revision and compare tests before/after. If an automated code review feature is available, treat it as advisory, not a replacement for required checks/CODEOWNERS.
 - Keep the PR **draft** and human-owned. If code changes unexpectedly expanded scope, stop and re-scope; a failing test is not a reason to weaken requirements.
 
 ## Optional: compare an agentic report
