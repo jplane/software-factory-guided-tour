@@ -18,7 +18,7 @@ Each path ends with an optional agentic-workflow extension.
 - A Linux container engine such as Docker or Podman; examples use Docker-compatible commands.
 - A GitHub account with permission to create a private sandbox and use Issues and Actions. Some paths require additional features or may incur costs.
 
-Host .NET and Python installations are not required. Podman support has not yet been verified.
+Host .NET and Python installations are not required.
 
 ## Get started
 
