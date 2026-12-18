@@ -26,3 +26,7 @@ jobs:
         run: dotnet build examples/sample-app/FactoryLab.csproj
       - name: Run sample app tests
         run: python3 -m unittest discover -s examples/sample-app/tests -v
+      - name: Build and verify local container
+        run: |
+          docker build -t factory-lab:ci .
+          docker run --rm factory-lab:ci python3 -m unittest discover -s examples/sample-app/tests -v

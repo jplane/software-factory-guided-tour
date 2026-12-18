@@ -14,7 +14,12 @@ if (!int.TryParse(portValue, out var port) || port is < 1 or > 65535)
 {
     throw new InvalidOperationException("LAB_PORT must be between 1 and 65535.");
 }
-builder.WebHost.UseUrls($"http://127.0.0.1:{port}");
+var bindAddress = Environment.GetEnvironmentVariable("LAB_BIND") ?? "127.0.0.1";
+if (bindAddress is not ("127.0.0.1" or "0.0.0.0"))
+{
+    throw new InvalidOperationException("LAB_BIND must be 127.0.0.1 or 0.0.0.0.");
+}
+builder.WebHost.UseUrls($"http://{bindAddress}:{port}");
 var revision = Environment.GetEnvironmentVariable("LAB_REVISION");
 if (revision is null || !Regex.IsMatch(revision, @"\A(?:[0-9a-f]{40}|[0-9a-f]{64})\z"))
 {

@@ -81,6 +81,15 @@ class LiveAppTests(unittest.TestCase):
                      timeout=5) as response:
             self.assertEqual(response.read().decode(), "Hello, &lt;b&gt;Lab&lt;/b&gt;")
 
+    def test_invalid_bind_address_is_rejected(self):
+        env = os.environ.copy()
+        env.update(LAB_REVISION=REVISION, LAB_BIND="example.com")
+        target = ET.parse(ROOT / "FactoryLab.csproj").findtext("./PropertyGroup/TargetFramework")
+        result = subprocess.run(["dotnet", str(ROOT / "bin" / "Debug" / target / "FactoryLab.dll")],
+                                cwd=ROOT.parents[1], env=env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("LAB_BIND must be 127.0.0.1 or 0.0.0.0", result.stderr)
+
 
 class ProbeTests(unittest.TestCase):
 

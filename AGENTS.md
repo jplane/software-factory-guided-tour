@@ -18,5 +18,5 @@ This is a learning **catalog**, not a production application. The original catal
 - Do not run `gh repo create`, `gh aw run`, `gh issue create`, `gh pr create`, or write remote settings unless a learner explicitly opts into the operation in a disposable sandbox and confirms the target and side effects.
 - Never auto-merge, elevate permissions, change branch protections, use unreviewed scripts, or paste live secrets into chat/logs.
 - All substantive instruction or workflow-boundary changes should include a brief evolution note in their PR description (why, safety impact, how tested, rollback).
-- Keep tests deterministic and stdlib-based; build with `dotnet build examples/sample-app/FactoryLab.csproj` before `python3 -m unittest discover -s examples/sample-app/tests -v`; package checks: `python3 scripts/validate_package.py`.
+- Keep tests deterministic and stdlib-based; use the local container build and test commands in `examples/sample-app/README.md`. Package checks: `python3 scripts/validate_package.py`.
 - Report untested integration claims clearly. Do not claim licensing/product availability from catalog content.

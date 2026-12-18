@@ -1,6 +1,6 @@
 # Exercise — issue to draft PR
 
-**Prerequisites:** the private copy and dev container from the [README](../../../README.md), collaborator rights to create issues and branches/PRs, and optional Copilot CLI/app or coding agent.
+**Prerequisites:** the private copy and local container tooling from the [README](../../../README.md), collaborator rights to create issues and branches/PRs, and optional Copilot CLI/app or coding agent.
 
 ## 1. Write a narrow issue
 
@@ -15,7 +15,7 @@
 
 ## 3. Verify and review
 
-- Build with `dotnet build examples/sample-app/FactoryLab.csproj`, then run `python3 -m unittest discover -s examples/sample-app/tests -v`. Review `git diff --check`, `git diff --stat`, CI run and `gh pr view <number> --json isDraft,url,title,baseRefName`. Confirm changes match exclusions.
+- Rebuild and test with the [sample commands](../../../examples/sample-app/README.md). Review `git diff --check`, `git diff --stat`, CI run and `gh pr view <number> --json isDraft,url,title,baseRefName`. Confirm changes match exclusions.
 - Ask the learner to review status, response identity and revision and compare tests before/after. If an automated code review feature is available, treat it as advisory, not a replacement for required checks/CODEOWNERS.
 - Keep the PR **draft** and human-owned. If code changes unexpectedly expanded scope, stop and re-scope; a failing test is not a reason to weaken requirements.
 

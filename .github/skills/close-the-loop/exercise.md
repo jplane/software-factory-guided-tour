@@ -1,17 +1,18 @@
 # Exercise - close the bug-fix loop
 
-**Prerequisites:** the private copy and dev container from the [README](../../../README.md), GitHub Issues and Actions, and permissions to dispatch workflows and create issues/PRs. Check cost and policy first. Copilot coding agent and `gh-aw` are optional. No Azure or customer data is needed.
+**Prerequisites:** the private copy and local container tooling from the [README](../../../README.md), host `gh`, GitHub Issues and Actions, and permissions to dispatch workflows and create issues/PRs. Check cost and policy first. Copilot coding agent and `gh-aw` are optional. No Azure or customer data is needed.
 
 ## 1. Prepare and observe
 
 - Confirm the private remote, `gh auth status`, baseline SHA, human owner, cleanup and rollback. Create and push `lab/bug` from the recorded baseline as described in the README. Review the [app](../../../examples/sample-app/README.md), CI and pre-registered manual `.github/workflows/lab-bug-intake.yml`: it grants `issues: write` and may create an issue or comment. Its workflow file must remain on the default branch for manual dispatch.
-- In the container, build and test: `dotnet build examples/sample-app/FactoryLab.csproj` then `python3 -m unittest discover -s examples/sample-app/tests -v`. Inspect the actual CI run. CI is a check, not an app signal.
-- With approval for a disposable staging path **inside the container**, create a separate local clone of the copy, e.g. `git clone --no-hardlinks --no-checkout . /tmp/factory-lab-staging`, then `git -C /tmp/factory-lab-staging checkout --detach <baseline-sha>`. The path must not already exist. Verify `git -C /tmp/factory-lab-staging rev-parse HEAD` and `git -C /tmp/factory-lab-staging status --porcelain`. Never attribute uncommitted changes to a revision.
-- In a terminal, `cd /tmp/factory-lab-staging`, build, then run `LAB_REVISION="$(git rev-parse HEAD)" dotnet run --no-build --project examples/sample-app/FactoryLab.csproj`. In another terminal in the same directory run `python3 examples/sample-app/probe.py`. Expect HTTP 503, `unavailable`, timestamp and revision; the app logs the request. Exit 1 means the known defect, 2 means invalid signal or connection failure. This is local staging, not hosted monitoring.
+- Build and test using the [sample commands](../../../examples/sample-app/README.md). Inspect the actual CI run. CI is a check, not an app signal.
+- With approval for a new disposable staging path on the **host**, create a separate local clone: `git clone --no-hardlinks --no-checkout . STAGING_PATH`, then `git -C STAGING_PATH checkout --detach BASELINE_SHA`, substituting the approved path and SHA. Verify `git -C STAGING_PATH rev-parse HEAD` and `git -C STAGING_PATH status --porcelain`. Never attribute uncommitted changes to a revision.
+- From the staging clone, build `docker build -t factory-lab:staging .`. Start it as shown in the sample README, substituting `factory-lab:staging` and the verified baseline SHA. In another host terminal run `docker exec factory-lab-app python3 examples/sample-app/probe.py`. Expect HTTP 503, `unavailable`, timestamp and revision; the app logs the request. Exit 1 means the known defect, 2 means invalid signal or connection failure. This is local staging, not hosted monitoring.
 
 ## 2. Turn the signal into owned work
 
-- Explain and obtain approval for the exact `OWNER/REPO` and issue/comment side effect. Run `python3 examples/sample-app/probe.py --report OWNER/REPO --ref lab/bug`. Only the known 503 dispatches intake, sending the reported revision. A dispatch is not proof of success: inspect the actual Actions run and issue. Intake deduplicates open issues by a path-ref marker and serializes runs, but pending Actions runs can be replaced; it is not a durable queue.
+- A person verifies the probe's identity, 503, `unavailable` and full revision. Explain and obtain approval for the exact `OWNER/REPO` and issue/comment side effect. On the host, substitute that **observed** revision and run `gh workflow run lab-bug-intake.yml --repo OWNER/REPO --ref lab/bug -f revision=OBSERVED_FULL_SHA`. This explicit manual dispatch does not enforce the probe helper's 503 gate; do not dispatch for another response. If Python 3 is available on the host, `python3 examples/sample-app/probe.py --report OWNER/REPO --ref lab/bug` instead enforces that gate and dispatches automatically after the approved 503.
+- A dispatch is not proof of success: inspect the actual Actions run and issue. Intake deduplicates open issues by a path-ref marker and serializes runs, but pending Actions runs can be replaced; it is not a durable queue.
 - A person verifies the signal, checks for other duplicates, triages it, names an owner, and completes the [shared issue handoff](../../../references/issue-handoff.md). Stop if intake fails.
 
 ## 3. See the independent gate reject a first attempt
@@ -32,7 +33,7 @@
 
 ## 4. Re-probe after a human decision
 
-- After the human-approved merge, stop the old server. With separate approval, check out the reviewed `lab/bug` merge SHA in the staging clone, verify clean state, build and start it using the same command. Repeat the probe **without** `--report`; compare the HTTP 200, `ok`, log and actual revision with the original signal. A person decides whether to close the issue; a path-branch PR does not auto-close it.
+- After the human-approved merge, stop the old container. With separate approval, fetch the reviewed `lab/bug` merge SHA into the staging clone from the approved sandbox remote, check it out, and verify clean state and SHA. Rebuild `factory-lab:staging` from that checkout and start it with the new SHA. Repeat `docker exec factory-lab-app python3 examples/sample-app/probe.py`; compare the HTTP 200, `ok`, log and revision with the original signal. A person decides whether to close the issue; a path-branch PR does not auto-close it.
 - Optionally practice a separately approved rollback to the original SHA and observe the 503, then restore the fix only with another approval. Stop the server; remove only the explicitly approved staging clone after inspecting it. Rollback is a drill, not the fix.
 - Follow [add agentic automation](../../../references/agentic-extension.md) on the same issue. A report cannot approve release.
 

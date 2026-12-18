@@ -1,8 +1,0 @@
-{
-  "name": "Software factory lab",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "remoteUser": "learner",
-  "updateRemoteUserUID": true
-}

@@ -9,8 +9,13 @@ COPY --from=dotnet8 /usr/share/dotnet/sdk-manifests/ /usr/share/dotnet/sdk-manif
 COPY --from=dotnet8 /usr/share/dotnet/templates/ /usr/share/dotnet/templates/
 
 RUN apt-get update && \
-    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      ca-certificates curl gh git python3 && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 && \
     useradd --create-home --shell /bin/bash learner
 
+WORKDIR /workspace
+COPY global.json ./
+COPY examples/sample-app/ examples/sample-app/
+RUN dotnet build examples/sample-app/FactoryLab.csproj
+ENV PYTHONDONTWRITEBYTECODE=1
 USER learner
+CMD ["dotnet", "run", "--no-build", "--project", "examples/sample-app/FactoryLab.csproj"]

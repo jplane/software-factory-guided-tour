@@ -9,7 +9,7 @@
 
 ## 1. Make a conventional baseline
 
-- In the approved independent learner-owned copy, inspect `examples/sample-app/Program.cs`, its tests and README. Run `dotnet build examples/sample-app/FactoryLab.csproj` followed by `python3 -m unittest discover -s examples/sample-app/tests -v`.
+- In the approved independent learner-owned copy, inspect `examples/sample-app/Program.cs`, its tests and README. Build and test using the [sample commands](../../../examples/sample-app/README.md).
 - Run the test suite locally. Review the existing `AGENTS.md` for scope, verification, no secrets, no automatic merges/deployments and human review. Explain what is instruction versus executable policy; do not overwrite the catalog guidance.
 - Review `.github/workflows/catalog-ci.yml`, its `contents: read` permission and test command. Follow the [bug-loop exercise](../close-the-loop/exercise.md) for a deliberately failing test-only PR targeting `lab/bug`, then observe red CI, implement the fix and observe green. No automatic branch-rule edits; discuss what it takes to require checks.
 
