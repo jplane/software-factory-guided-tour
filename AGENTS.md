@@ -4,7 +4,7 @@ This is a learning **catalog**, not a production application. The original catal
 
 ## Catalog map and learner setup
 
-- `.github/agents/learning-companion.agent.md` routes learners to the skills in `.github/skills/`. Each skill links its `exercise.md`; `agents/ui_metadata.yaml` is optional UI metadata.
+- `.github/agents/learning-companion.agent.md` routes learners to the skills in `.github/skills/` and its `learning-companion-setup.md` guide. Each skill links its `exercise.md`; `agents/ui_metadata.yaml` is optional UI metadata.
 - `references/` contains official documentation and capability maps. `learning/` contains private-progress and sanitized-finding templates; do not use the catalog to store learner records.
 - `examples/sample-app/` contains the shared local-only ASP.NET Core app, Python probe and intake helper. The manual intake and agentic report workflows are pre-registered in `.github/workflows/` and run only with explicit approval. It is not a production service.
 - `scripts/validate_package.py` checks catalog structure and safety; `VALIDATION.md` records validation scope and untested integrations. Use `--package` when validating an extracted package without Git metadata.

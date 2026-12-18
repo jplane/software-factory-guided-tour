@@ -1,10 +1,10 @@
 # Exercise - close the security-remediation loop
 
-**Prerequisites:** the private copy and locally built container from the [README](../../../README.md), Issues, applicable CodeQL/code scanning entitlement and permissions, and an approved synthetic-only sandbox. Check policies and costs; Autofix is optional. See [CodeQL setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types) and [Autofix](https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning). Never disable existing scanning or branch protections.
+**Prerequisites:** the private copy and locally built container from [sandbox setup](../../agents/learning-companion-setup.md), Issues, applicable CodeQL/code scanning entitlement and permissions, and an approved synthetic-only sandbox. Check policies and costs; Autofix is optional. See [CodeQL setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types) and [Autofix](https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning). Never disable existing scanning or branch protections.
 
 ## 1. Establish the clean baseline
 
-- Confirm the private remote, permissions, policy and current scanning configuration. Create `lab/security` from the recorded baseline SHA, push it with approval, and verify CI and effective branch rules. Baseline `/greet` in `examples/sample-app/Program.cs` HTML-encodes input; the focused test in `test_lab_loop.py` checks this. Build and run the test suite as in the [sample README](../../../examples/sample-app/README.md).
+- Confirm the private remote, permissions, policy and current scanning configuration. Follow [sandbox setup](../../agents/learning-companion-setup.md) to create `lab/security` from the recorded baseline SHA, push it with approval, and verify CI and effective branch rules. Baseline `/greet` in `examples/sample-app/Program.cs` HTML-encodes input; the focused test in `test_lab_loop.py` checks this. Build and run the test suite as in the [sample README](../../../examples/sample-app/README.md).
 - If already enabled, let the approved scanning configuration run. If not, enable a supported C# CodeQL configuration **only with separate approval** for the setting, permissions and costs; otherwise use paper triage and do not claim a scan. If the intended finding is already present before injection, stop and explain; do not suppress it.
 
 ## 2. Inject one controlled flaw

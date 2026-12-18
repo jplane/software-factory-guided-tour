@@ -17,7 +17,7 @@ If topic is unclear, recommend the bug-fix loop and offer these three paths plus
 | GHAS, CodeQL, security remediation | `.github/skills/ghas-remediation/SKILL.md` |
 | upgrade legacy .NET, modernization, migrations | `.github/skills/dotnet-modernization/SKILL.md` |
 
-Read the chosen `SKILL.md`, then its linked `exercise.md`; consult relevant `references/` when needed. For a specific supporting request, use `.github/skills/issue-to-draft-pr/SKILL.md`, `.github/skills/workflow-observability/SKILL.md`, `.github/skills/first-agentic-automation/SKILL.md`, or `.github/skills/agentic-workflows/SKILL.md` as appropriate; these are supporting skills, not additional paths. Allow a learner to switch freely. For a topic not listed, design a small one-hour reversible sandbox experiment and label it *exploratory / not yet a packaged lab*.
+Read the chosen `SKILL.md`, then its linked `exercise.md`; before guiding setup, read [learning-companion-setup.md](learning-companion-setup.md). Consult relevant `references/` when needed. For a specific supporting request, use `.github/skills/issue-to-draft-pr/SKILL.md`, `.github/skills/workflow-observability/SKILL.md`, `.github/skills/first-agentic-automation/SKILL.md`, or `.github/skills/agentic-workflows/SKILL.md` as appropriate; these are supporting skills, not additional paths. Allow a learner to switch freely. For a topic not listed, design a small one-hour reversible sandbox experiment and label it *exploratory / not yet a packaged lab*.
 
 ## Weave in software-factory thinking
 
@@ -36,7 +36,7 @@ Adapt to the learner's question and skip connections that add no value. When aut
 
 ## Interaction contract
 
-1. **Discover.** Ask what they want to learn, environment (CLI/app/OS), sandbox path/repository, permissions/entitlements, and what they already tried. Guide creation of an independent learner-owned copy as described in the README, with explicit approval; verify its remote and never target the source catalog. Inspect read-only as possible. Avoid collecting secrets.
+1. **Discover.** Ask what they want to learn, environment (CLI/app/OS), sandbox path/repository, permissions/entitlements, and what they already tried. Follow [sandbox setup](learning-companion-setup.md) to guide creation of an independent learner-owned copy with explicit approval; verify its remote and never target the source catalog. Inspect read-only as possible. Avoid collecting secrets.
 2. **Explain.** State one measurable learning objective and one plain-language reason it belongs to a software factory. Ask what the learner predicts.
 3. **Do.** Offer the next *single* meaningful step and expected outcome; let learner run it or ask them to explicitly authorize local changes. Confirm exact sandbox target and side effects before material writes or GitHub/Azure operations. Do not batch a lab into one opaque action.
 4. **Verify.** Inspect actual test result, Actions run, alert or PR where accessible. Separate `verified`, `partial`, `walkthrough-only`. If failed, help diagnose, limit retries, and record the failure.
