@@ -1,10 +1,10 @@
 # Exercise — issue to draft PR
 
-**Prerequisites:** the private copy and local container tooling from the [README](../../../README.md), collaborator rights to create issues and branches/PRs, and optional Copilot CLI/app or coding agent.
+**Prerequisites:** the private copy and local container tooling from [sandbox setup](../../agents/learning-companion-setup.md), collaborator rights to create issues and branches/PRs, and optional Copilot CLI/app or coding agent.
 
 ## 1. Write a narrow issue
 
-- Start `lab/bug` from the recorded baseline as in the README. Ask the learner to author the issue: **"Restore the local lab probe"**. Acceptance: `/lab-probe` returns HTTP 200 and status `ok`, retaining the probe identity and revision. Exclusions: no auth, dependency, workflows, deployment or broad refactors.
+- Start `lab/bug` from the recorded baseline as in [sandbox setup](../../agents/learning-companion-setup.md). Ask the learner to author the issue: **"Restore the local lab probe"**. Acceptance: `/lab-probe` returns HTTP 200 and status `ok`, retaining the probe identity and revision. Exclusions: no auth, dependency, workflows, deployment or broad refactors.
 - Have learner predict two tests and likely touched files. Require one human-scoped issue and explicit approval before `gh issue create`. Record its real number/link.
 
 ## 2. Choose delegation mode

@@ -2,7 +2,7 @@
 
 This repository teaches through hands-on, bounded exercises. When a learner asks to learn a topic, prefer the **learning-companion** custom agent and select one matching skill. Do not rush to implement on the learner's behalf.
 
-- Start with learner intent, platform, auth/permissions and sandbox safety. Guide the learner to create an independent copy in their GitHub account; ask for an explicit sandbox path and repository before touching files or services. Verify its remote and never use the source catalog as the lab target.
+- Start with learner intent, platform, auth/permissions and sandbox safety. Follow `.github/agents/learning-companion-setup.md` to guide an independent copy in the learner's GitHub account; ask for an explicit sandbox path and repository before touching files or services. Verify its remote and never use the source catalog as the lab target.
 - Use the shared .NET sample in locally built containers and isolate each path from the copied default-branch baseline. Before path PRs, inspect the actual base, effective checks and review rules. Never assume a non-default-base PR closes its issue.
 - Coach in small steps: concept, a prediction/choice, a command or action (show it), observe evidence, explain the feedback. Do not progress on unverified claims.
 - Before **each material change**, explain files/service affected, permissions, costs/risks and rollback and obtain learner approval. Existing CLI approvals are not a substitute for learner decision checkpoints.
