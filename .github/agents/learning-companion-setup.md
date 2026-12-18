@@ -6,7 +6,7 @@ Use this guide when coaching any of the three paths. The original catalog is rea
 
 - Ask for the learner's goal, Copilot surface, host OS, proposed local sandbox path, GitHub account and repository. Check Git, `gh auth status`, `docker version`, Copilot access, repository-creation policy, Issues, Actions, permissions and potential billing. Check path-specific entitlements separately; do not assume them.
 - Use an **independent disposable private repository**, not a fork. Confirm the exact target and visibility; if private creation or required access is unavailable, stop and offer a labeled walkthrough. Private visibility and containers are not security boundaries.
-- Windows x64 requires Linux containers; Apple Silicon uses the arm64 image. Docker Desktop or a compatible engine is needed. Native Windows and Mac execution remain unverified; see [validation](../../VALIDATION.md). Git, `gh` and Docker run in the host or agent environment; a cloud agent needs its own access. Host .NET and Python are not required.
+- Windows x64 requires Linux containers; Apple Silicon uses the arm64 image. Docker, Podman or another compatible engine is needed. Commands use the `docker` CLI; for Podman, check command compatibility or its Docker-compatible CLI before proceeding. Podman and native Windows and Mac execution remain unverified; see [validation](../../VALIDATION.md). Git, `gh` and the container engine run in the host or agent environment; a cloud agent needs its own access. Host .NET and Python are not required.
 
 ## Create the copy
 
