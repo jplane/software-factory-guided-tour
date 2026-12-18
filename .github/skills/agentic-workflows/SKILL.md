@@ -9,7 +9,7 @@ This repository includes this guidance so learners can get help after cloning. R
 
 ## Work safely
 
-- Establish the target repository and use a disposable sandbox for experiments. This learning catalog is not a workflow execution target.
+- Establish the target repository and use the explicitly approved independent learner-owned copy for experiments. The source catalog is not a workflow execution target.
 - Clarify the workflow's purpose, trigger, input data, permissions, output, human decision point, and verification before proposing changes.
 - Before material edits or external actions, explain affected files, permissions, costs or risks, and rollback; get approval.
 - Prefer a manual trigger and read-only report for a first workflow. Do not dispatch, publish, or create issues or pull requests without explicit approval.

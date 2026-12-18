@@ -1,0 +1,12 @@
+*
+!global.json
+!examples/
+examples/*
+!examples/sample-app/
+examples/sample-app/*
+!examples/sample-app/*.cs
+!examples/sample-app/*.csproj
+!examples/sample-app/*.py
+!examples/sample-app/tests/
+examples/sample-app/tests/*
+!examples/sample-app/tests/*.py

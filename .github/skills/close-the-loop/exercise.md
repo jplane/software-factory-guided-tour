@@ -1,34 +1,40 @@
-# Exercise — close the loop
+# Exercise - close the bug-fix loop
 
-**Estimated:** 120–180 min, excluding environment setup. **Prerequisites:** completed [issue to draft PR](../issue-to-draft-pr/exercise.md) and [workflow observability](../workflow-observability/exercise.md), with a reviewed draft PR and actual run evidence. Also needed: a learner-controlled disposable GitHub repository, a deployable sandbox app, an isolated staging target, an application signal source, and permissions for review, deployment and observation. No production service or customer data.
+**Prerequisites:** the private copy and local container tooling from the [README](../../../README.md), host `gh`, GitHub Issues and Actions, and permissions to dispatch workflows and create issues/PRs. Check cost and policy first. Copilot coding agent and `gh-aw` are optional. No Azure or customer data is needed.
 
-The early lab's `tasklabels.py` is a CLI, not a deployable web service. Bring a suitable sandbox app or, with separate approval, adapt a disposable copy. Check target-specific build, deployment, monitoring and rollback instructions before proceeding; this catalog does not provision infrastructure. If prerequisites or access are missing, use the simulated walkthrough below.
+## 1. Prepare and observe
 
-## 1. Agree on the loop
+- Confirm the private remote, `gh auth status`, baseline SHA, human owner, cleanup and rollback. Create and push `lab/bug` from the recorded baseline as described in the README. Review the [app](../../../examples/sample-app/README.md), CI and pre-registered manual `.github/workflows/lab-bug-intake.yml`: it grants `issues: write` and may create an issue or comment. Its workflow file must remain on the default branch for manual dispatch.
+- Build and test using the [sample commands](../../../examples/sample-app/README.md). Inspect the actual CI run. CI is a check, not an app signal.
+- With approval for a new disposable staging path on the **host**, create a separate local clone: `git clone --no-hardlinks --no-checkout . STAGING_PATH`, then `git -C STAGING_PATH checkout --detach BASELINE_SHA`, substituting the approved path and SHA. Verify `git -C STAGING_PATH rev-parse HEAD` and `git -C STAGING_PATH status --porcelain`. Never attribute uncommitted changes to a revision.
+- From the staging clone, build `docker build -t factory-lab:staging .`. Start it as shown in the sample README, substituting `factory-lab:staging` and the verified baseline SHA. In another host terminal run `docker exec factory-lab-app python3 examples/sample-app/probe.py`. Expect HTTP 503, `unavailable`, timestamp and revision; the app logs the request. Exit 1 means the known defect, 2 means invalid signal or connection failure. This is local staging, not hosted monitoring.
 
-- Identify the draft PR, its base and reviewed commit, passing checks, staging environment and owner. Confirm the app and artifact to deploy, monitoring location, access, cost, data handling, cleanup and rollback. Use [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) and deployment records where available; do not change protection rules as a shortcut.
-- Pick a **sandbox-only** endpoint and an expected response. Agree on a safe synthetic probe, an observable application signal, its source, time window and success criterion. Example: one request to a non-sensitive `/lab-probe` should return HTTP 200; an observed HTTP 500 and its timestamp indicate a defect. Do not use real user traffic or sensitive request contents.
-- Identify the prior observability run and how workflow telemetry differs from the app's own response and logs or metrics. Predict which evidence will show the fix worked.
+## 2. Turn the signal into owned work
 
-## 2. Release the reviewed change
+- A person verifies the probe's identity, 503, `unavailable` and full revision. Explain and obtain approval for the exact `OWNER/REPO` and issue/comment side effect. On the host, substitute that **observed** revision and run `gh workflow run lab-bug-intake.yml --repo OWNER/REPO --ref lab/bug -f revision=OBSERVED_FULL_SHA`. This explicit manual dispatch does not enforce the probe helper's 503 gate; do not dispatch for another response. If Python 3 is available on the host, `python3 examples/sample-app/probe.py --report OWNER/REPO --ref lab/bug` instead enforces that gate and dispatches automatically after the approved 503.
+- A dispatch is not proof of success: inspect the actual Actions run and issue. Intake deduplicates open issues by a path-ref marker and serializes runs, but pending Actions runs can be replaced; it is not a durable queue.
+- A person verifies the signal, checks for other duplicates, triages it, names an owner, and completes the [shared issue handoff](../../../references/issue-handoff.md). Stop if intake fails.
 
-- Review the PR diff, checks, approvals and rollback path with the learner. The learner decides whether to mark it ready and merge it manually; a draft or an agent's report is not approval. If checks or approvals are missing, stop.
-- With separate explicit approval for the exact staging target and side effects, have the learner deploy the reviewed commit using the target's documented procedure. Verify the deployed revision, deployment result and a basic health check. Record actual links or identifiers only when observed. No production deployment, auto-merge or automatic deployment by the companion.
+## 3. See the independent gate reject a first attempt
 
-## 3. Observe and triage
+- From `lab/bug`, create a worker branch. Have the learner add a regression test to `LiveAppTests` in `examples/sample-app/tests/test_lab_loop.py`, independent of the worker implementation:
 
-- Run the approved synthetic probe once and inspect the app response plus the corresponding staging log or metric. Record the timestamp, expected and actual response, signal source and deployed revision; do not record request bodies, secrets or customer data.
-- If no suitable defect exists, the learner may separately approve a small, reversible, non-security defect in a **sandbox-only test endpoint**, then review and deploy it using the same gates. Never introduce a defect into production. If a defect cannot be observed, stop and mark the loop partial rather than inventing a signal.
-- Have the learner decide if the signal is actionable and check for duplicates. With explicit approval, create one sandbox issue linking the observed evidence, expected behavior, acceptance test and owning human. An optional approved, manually triggered GitHub Agentic Workflow may propose a **report** from sanitized evidence; it does not create the issue without separate approval or decide the fix. See [first agentic automation](../first-agentic-automation/exercise.md).
+  ```python
+  def test_probe_is_healthy(self):
+      status, body = probe.probe(self.port)
+      self.assertEqual(status, 200)
+      self.assertEqual(body["status"], "ok")
+      self.assertEqual(body["probe"], "factory-lab")
+      self.assertEqual(body["revision"], REVISION)
+  ```
 
-## 4. Fix and verify the outcome
+- With approval, push this intentionally incomplete **test-only first draft** and create a draft PR **targeting `lab/bug`**, explicitly linked to the issue. Verify effective rules and reviews for that base. Observe the actual catalog CI reject the 503 for the intended reason; do not imply an agent independently made a mistake. Stop if the check does not fail as expected.
+- Ask a worker to correct the app and its request log without weakening the regression. Run the build and tests and inspect the new CI and diff. A person reviews, checks acceptance criteria and decides whether to merge into `lab/bug`. Manual implementation is a labeled fallback if agent access is unavailable.
 
-- On a new sandbox branch, add a focused regression test that fails for the observed defect; make a bounded fix, rerun tests and open a draft PR with explicit approval. A human reviews the diff, tests and checks. The learner decides whether to mark it ready and merge it manually.
-- With separate approval, redeploy the reviewed fix to the same staging target. Repeat the **same** probe and compare the response and corresponding app signal over the agreed window. Record old and new revisions and actual results; a green build or deployment alone is not evidence that the operational signal improved.
-- Separately approve and perform a safe rollback drill using the target's documented mechanism, then verify the expected revision and health. If the learner wants to restore the fix afterward, obtain separate approval, redeploy it and repeat the probe. Clean up only the identified sandbox resources with approval. Record whether the issue is ready for human closure; never close it merely because an agent says it is fixed.
+## 4. Re-probe after a human decision
 
-## Simulated walkthrough
+- After the human-approved merge, stop the old container. With separate approval, fetch the reviewed `lab/bug` merge SHA into the staging clone from the approved sandbox remote, check it out, and verify clean state and SHA. Rebuild `factory-lab:staging` from that checkout and start it with the new SHA. Repeat `docker exec factory-lab-app python3 examples/sample-app/probe.py`; compare the HTTP 200, `ok`, log and revision with the original signal. A person decides whether to close the issue; a path-branch PR does not auto-close it.
+- Optionally practice a separately approved rollback to the original SHA and observe the 503, then restore the fix only with another approval. Stop the server; remove only the explicitly approved staging clone after inspecting it. Rollback is a drill, not the fix.
+- Follow [add agentic automation](../../../references/agentic-extension.md) on the same issue. A report cannot approve release.
 
-If live prerequisites are missing, discuss this **invented** sequence without creating resources: revision A passes CI and deploys to staging; `/lab-probe` is expected to return 200 but returns 500; a human accepts a proposed issue; revision B passes the regression test and the same probe returns 200. Ask what release IDs, log evidence, review decision and rollback check would be needed to verify each claim. Mark every result `simulated`, not deployed or observed.
-
-**Verified done:** evidence links the reviewed first change and staging revision to the observed app signal, a human-triaged issue, reviewed follow-up change, redeployed revision, repeated successful probe and verified rollback drill. Missing evidence is `partial`; the simulated walkthrough is `walkthrough-only`. Store any journal only in the learner's approved private location outside this catalog.
+**Verified:** actual signal and revision, intake issue, red then green independent check, reviewed fix, repeated successful probe and reviewed agentic run. **Partial:** list missing evidence. **Walkthrough-only:** no claimed issues, runs or results. Keep private notes outside the repository.

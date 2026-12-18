@@ -1,31 +1,26 @@
-# Exercise — GHAS remediation
+# Exercise - close the security-remediation loop
 
-**Estimated:** 60 min. **Prerequisites:** approved sandbox with GitHub repository security settings access and (where applicable) code scanning/CodeQL entitlement; optional Copilot Autofix availability. See [official CodeQL setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types) and [Autofix](https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning).
+**Prerequisites:** the private copy and locally built container from the [README](../../../README.md), Issues, applicable CodeQL/code scanning entitlement and permissions, and an approved synthetic-only sandbox. Check policies and costs; Autofix is optional. See [CodeQL setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types) and [Autofix](https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning). Never disable existing scanning or branch protections.
 
-## 1. Map surface and access
+## 1. Establish the clean baseline
 
-- Ask: Is repository private/public? Which security products and licenses are enabled? Which policy restricts scanning and billing? Show in GitHub **Security → Code scanning / Dependabot / Secret scanning** where present. Differentiate source SAST (CodeQL), dependency alerts and push protection; no single service covers all categories.
-- Discuss the attached security flow conceptually: alerts → scope/policy → triage (false positive / uncertain / actionable) → remediation PR → checks/review → re-scan → measure. **Do not** enable automated merge; always require human approval.
+- Confirm the private remote, permissions, policy and current scanning configuration. Create `lab/security` from the recorded baseline SHA, push it with approval, and verify CI and effective branch rules. Baseline `/greet` in `examples/sample-app/Program.cs` HTML-encodes input; the focused test in `test_lab_loop.py` checks this. Build and run the test suite as in the [sample README](../../../examples/sample-app/README.md).
+- If already enabled, let the approved scanning configuration run. If not, enable a supported C# CodeQL configuration **only with separate approval** for the setting, permissions and costs; otherwise use paper triage and do not claim a scan. If the intended finding is already present before injection, stop and explain; do not suppress it.
 
-## 2. Choose a real alert or a paper case
+## 2. Inject one controlled flaw
 
-- If an already permitted, non-sensitive code scanning alert exists in **this sandbox**, select one with a reproducible code location and severity, then record rule ID, code location, evidence and why actionable. For uncertainty, ask for human/security-owner review. Do not expose proprietary code in the learning record.
-- If none exists, with approval and entitlements, enable CodeQL **default setup** for an appropriate supported language and wait for a completed initial analysis. If there are still zero alerts, record a healthy-scan observation; do **not** fabricate a vulnerability or deliberately check in credentials. Use the optional public/documented vulnerability scenario only as *paper triage*.
-- If default setup is unavailable or unsupported, explain the advanced setup choice; do not deploy advanced workflows or incur costs without approval.
+- Explain the exact risk: removing output encoding can allow reflected HTML injection; it will be committed and visible to permitted repo users and scanners. Use only a private disposable copy, synthetic data and a path branch; the container is not a security boundary. Do not expose the app publicly or add exploit payloads or real secrets. Obtain explicit approval, including rollback by restoring the original line.
+- On a new worker branch from `lab/security`, replace only `WebUtility.HtmlEncode(name)` with `name` in the `/greet` response. Rebuild the work image and run its tests: the HTML-encoding test should fail; this is intentional evidence, not proof of a scanner alert. With separate approval, commit and push the controlled change, and open a PR targeting `lab/security`. Automatic scans after injection are acceptable; never turn them off to delay discovery.
+- Obtain a real CodeQL result using the repository's permitted configuration. Confirm the scan actually analyzed the injected commit and inspect the alert's rule, location and **branch/ref**. A default-branch view may not show branch-only findings. The precise query, setup and branch coverage vary; if the intended finding does not appear, record the missing evidence and stop or do paper triage. Do not claim a live alert.
 
-## 3. Propose a bounded fix
+## 3. Triage and fix
 
-- For an actual alert, inspect code path and tests. If the alert exposes **Autofix**, request its suggested fix only with explicit approval, check all changes and policy. Otherwise write a minimal human/Copilot-assisted remediation on a branch; compare blast radius, alternatives and possible regression.
-- Ask: "What functional test would fail if this fix altered valid behavior?" Add targeted tests. Prefer draft PR with a review summary. Never accept generated security code without inspection; Autofix is a suggestion, not proof.
+- A human decides actionable / false positive / uncertain using the actual evidence, checks duplicates, names an owner and fills in the [shared issue handoff](../../../references/issue-handoff.md). Create a synthetic issue only with approval. Do not dismiss an alert merely to pass.
+- Restore the encoded output on the same worker branch; leave the regression test intact, rebuild the image and rerun tests. With approval, push and inspect the new PR checks. If available, requesting Copilot Autofix is a separate approved action; review its output, not just its claim.
+- Verify tests and a completed scan of the **fixed branch/commit**. Confirm the applicable finding is no longer present in that scan and inspect other results; do not claim default-branch closure for a branch-only alert. A human security owner reviews the fix, residual risk and PR, decides whether to merge into `lab/security`, and decides issue closure. Remove the injected flaw even if scanning is unavailable, or discard the worker branch with explicit approval.
 
-## 4. Verify closure and feedback
+## 4. Report and extend
 
-- Record baseline alert ID and scan state, relevant unit tests and diff; rerun scanning (or wait for PR/branch scan) and confirm the original alert is resolved in the applicable ref while no new alerts appeared. A passing build alone does not prove remediation; a dismissed alert alone does not prove a fix.
-- Obtain human/security owner review, classify remaining risk, document if false positive or blocked with rationale and evidence. No auto-merge, no actual dismissal without separately approved policy action.
+- Feed actual evidence and uncertainty back to the finding or owner. A rescan does not prove reduced deployed exposure. Follow [add agentic automation](../../../references/agentic-extension.md) using only a synthetic issue; the report cannot dismiss alerts or replace scanning.
 
-## Optional: agentic reporting boundary
-
-- Discuss how a GitHub Agentic Workflow could summarize **synthetic, non-sensitive** triage notes for human review, alongside CodeQL, Dependabot, or secret scanning. Specify its input, manual trigger, permissions and report-only output; do not expose real alert details or grant security-event access for this exercise.
-- If an existing sandbox workflow is approved and limited to those inputs, run it manually only with learner approval, then compare its report to the synthetic notes. Otherwise this is a design-only discussion. It cannot confirm remediation, dismiss alerts, replace a re-scan, or approve a PR. See the [first agentic automation exercise](../first-agentic-automation/exercise.md) for workflow setup.
-
-**Verified done:** an actual alert (or zero-alert initial scan, labeled accordingly), documented triage, tested remedial PR where applicable, completed re-scan and human review decision. **Fallback:** `walkthrough-only` paper case with no assertion of executed scanning/Autofix.
+**Verified:** approved injection, actual branch-specific finding, owned issue, tested fix, completed applicable rescan, human review and feedback, plus a reviewed agentic run. **Partial:** identify missing evidence. **Walkthrough-only:** no assertion of scanning or a real finding.

@@ -1,0 +1,27 @@
+# Manual intake for an explicitly approved learner-owned sandbox.
+name: Lab bug intake
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full revision reported by the local synthetic probe
+        required: true
+        type: string
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: lab-bug-intake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create or update the lab issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_REVISION: ${{ inputs.revision }}
+        run: python3 examples/sample-app/bug_intake.py

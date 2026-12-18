@@ -1,12 +1,12 @@
 ---
 name: close-the-loop
-description: guide field engineers through an approved sandbox release, application signal, human-triaged issue, follow-up fix, redeployment and verified feedback loop.
+description: guide field engineers through an approved local sandbox bug signal, github issue intake, independently checked fix, human release decision and agentic automation.
 ---
 
-# Close the loop
+# Close the bug-fix loop
 
-1. Read [exercise.md](exercise.md). This advanced path builds on **issue to draft PR** and **workflow observability**: establish evidence from both before attempting a live loop. A prior draft PR remains unmerged until the learner makes a separate decision in this path.
-2. Ask for the exact disposable repository, deployable app, staging target, monitoring source, permissions, costs and rollback plan. The catalog's `tasklabels.py` is a CLI, not a deployable service. Never use production or customer data. If a suitable target or either prerequisite is missing, offer the simulated walkthrough instead; do not claim a live loop.
-3. Coach one checkpoint at a time: review and learner-controlled merge → approved staging deployment → controlled app signal → human triage and issue → follow-up PR and review → approved redeployment → compare the same signal and demonstrate rollback.
-4. Before each material change, explain target, scope, permissions, costs, risks and rollback, and obtain explicit approval. The learner performs any merge; never auto-merge, deploy automatically, change branch rules, or create cloud resources without separate approval.
-5. Use deterministic tests, GitHub checks and human review independently of any optional agentic report. Capture actual release, test, application-signal and issue evidence; label a simulation, missing evidence or blocked step honestly.
+1. Read [exercise.md](exercise.md). This is the recommended path and includes issue-to-PR and observability; no prior lab is required.
+2. Confirm the independent learner-owned GitHub copy, local staging path, account, Actions and issue permissions, costs, cleanup and rollback. Never use the original catalog, production or customer data.
+3. Coach one checkpoint at a time: local signal → approved deterministic GitHub issue intake → human triage → draft PR and independent failing check → worker correction and review → human-approved local release → repeat the same probe.
+4. Before each material change, explain target, scope, permissions, costs, risks and rollback, and obtain explicit approval. The learner performs any merge; never auto-merge, deploy automatically, change branch rules or create cloud resources.
+5. After the deterministic loop, guide one bounded [agentic extension](../../../references/agentic-extension.md). Record actual issue, run, review, revision and signal evidence; distinguish local staging from hosted deployment and simulated from observed results.

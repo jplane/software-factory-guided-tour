@@ -10,3 +10,5 @@ __pycache__/
 .venv/
 .vscode/settings.json
 .DS_Store
+examples/sample-app/bin/
+examples/sample-app/obj/
